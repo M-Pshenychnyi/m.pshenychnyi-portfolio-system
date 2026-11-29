@@ -3,6 +3,7 @@ import {
   ColorPalette,
   ColorItem,
   Typeset,
+  Unstyled,
 } from "@storybook/addon-docs/blocks";
 
 <Meta title="Foundations/Tokens" />
@@ -56,6 +57,7 @@ Schibsted Grotesk не має кирилиці: тільки латиниця.
 
 ### Стилі тексту разом з висотою рядка
 
+<Unstyled>
 <div className="flex flex-col gap-4 bg-canvas p-6 text-ink">
   <div className="font-display text-display">text-display</div>
   <div className="font-display text-heading">text-heading</div>
@@ -63,26 +65,32 @@ Schibsted Grotesk не має кирилиці: тільки латиниця.
   <div className="font-body text-body">text-body: приклад тексту</div>
   <div className="font-body text-caption">text-caption: приклад тексту</div>
 </div>
+</Unstyled>
 
 ## Радіуси
 
+<Unstyled>
 <div className="grid grid-cols-2 gap-4 bg-canvas p-6 font-body text-caption text-ink">
   <div className="rounded-control border border-ink bg-accent p-4">rounded-control</div>
   <div className="rounded-card border border-line bg-surface p-4">rounded-card</div>
 </div>
+</Unstyled>
 
 ## Пропорції картинок
 
+<Unstyled>
 <div className="grid grid-cols-3 items-start gap-4 bg-canvas p-6 font-body text-caption text-ink">
   <div className="aspect-cover border border-line bg-surface p-2">aspect-cover</div>
   <div className="aspect-portrait border border-line bg-surface p-2">aspect-portrait</div>
   <div className="aspect-logo border border-line bg-surface p-2">aspect-logo</div>
 </div>
+</Unstyled>
 
 ## Відступи
 
 Окремих токенів немає: беремо тільки ці кроки.
 
+<Unstyled>
 <div className="flex items-end gap-6 bg-canvas p-6 font-body text-caption text-ink">
   <div><div className="h-2 w-2 bg-ink" />2</div>
   <div><div className="h-3 w-3 bg-ink" />3</div>
@@ -90,6 +98,7 @@ Schibsted Grotesk не має кирилиці: тільки латиниця.
   <div><div className="h-6 w-6 bg-ink" />6</div>
   <div><div className="h-8 w-8 bg-ink" />8</div>
 </div>
+</Unstyled>
 
 ## Лише для сторінок
 
