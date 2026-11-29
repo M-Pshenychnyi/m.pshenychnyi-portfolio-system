@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Button } from "./Button";
 
 const description = `
-Кнопка запускає дію: написати, надіслати, відкрити.
+Кнопка запускає дію (надіслати, відкрити) або, з параметром \`href\`, веде на сторінку чи розділ.
 
 ### Параметри
 
@@ -12,6 +12,7 @@ const description = `
 | \`size\` | \`md\` (звичайний), \`lg\` (великий) | \`md\` |
 | \`disabled\` | \`true\`, \`false\` | \`false\` |
 | \`disabledHint\` | текст пояснення; порожній рядок ховає його | «Зараз ця дія недоступна.» |
+| \`href\` | адреса переходу; з нею це посилання | немає |
 | \`children\` | текст кнопки | немає, обов’язково передати |
 
 Інші атрибути \`button\` (\`onClick\`, \`type\`, \`aria-*\`) передаються далі. \`type\` за замовчуванням \`button\`.
@@ -45,14 +46,15 @@ const description = `
 
 ### Коли не використовувати
 
-Для переходу на іншу сторінку чи розділ потрібне посилання, а не кнопка. Компонента посилання в системі ще немає.
+Для посилання всередині тексту. Для переходу передавайте \`href\`, а не \`onClick\`. Вимкнений перехід (\`href\` разом із \`disabled\`) показується кнопкою з поясненням.
 
 ### Як брати в код
 
 \`\`\`tsx
 import { Button } from "@/components/Button";
 
-<Button onClick={send}>Написати мені</Button>
+<Button onClick={send}>Надіслати</Button>
+<Button href="#contacts">Написати мені</Button>
 <Button variant="secondary" size="lg">Дивитись кейси</Button>
 <Button disabled disabledHint="Спершу заповніть форму.">Надіслати</Button>
 \`\`\`

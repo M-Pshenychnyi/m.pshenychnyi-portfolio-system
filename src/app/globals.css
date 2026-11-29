@@ -58,4 +58,8 @@
   /* Лише для сторінок, не для компонентів */
   --container-page: 1280px;
   --spacing-section: 120px;
+
+  /* Ширина логотипа: вузький і широкий екран. Лише для Logo. */
+  --container-logo-compact: 192px;
+  --container-logo: 256px;
 }

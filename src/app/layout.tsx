@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="uk" className={fontVariables.join(" ")}>
-      <body className="font-body">{children}</body>
+      <body className="bg-canvas font-body text-ink">{children}</body>
     </html>
   );
 }

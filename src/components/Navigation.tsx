@@ -5,13 +5,13 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "./Button";
 
 const item =
-  "block rounded-control border px-6 py-2 text-center font-body text-body text-ink transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
-const itemDefault = "border-transparent hover:border-ink-muted";
+  "block rounded-control border px-6 py-3 text-center font-body text-body text-ink transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+const itemDefault = "border-ink hover:bg-surface";
 const itemActive = "border-ink bg-accent";
 
 // На вузькому екрані список лежить поверх контенту, на широкому стоїть у рядок.
 const list =
-  "absolute left-0 right-0 top-full z-10 mt-2 flex-col gap-2 rounded-card border border-ink bg-surface p-4 md:static md:mt-0 md:flex md:flex-row md:flex-wrap md:justify-end md:gap-4 md:border-0 md:bg-transparent md:p-0";
+  "absolute left-0 right-0 top-full z-10 mt-2 flex-col gap-2 rounded-card border border-ink bg-surface p-4 lg:static lg:mt-0 lg:flex lg:flex-row lg:flex-wrap lg:justify-center lg:gap-4 xl:gap-8 lg:border-0 lg:bg-transparent lg:p-0";
 
 export type NavigationItem = {
   /** Текст пункту. */
@@ -25,10 +25,22 @@ export type NavigationProps = {
   items: NavigationItem[];
   /** Адреса поточного пункту. */
   activeHref?: string;
+  /** Назва меню для програм читання з екрана. */
+  label?: string;
+  /** Текст кнопки, що відкриває меню. */
+  menuLabel?: string;
+  /** Текст кнопки, що закриває меню. */
+  closeLabel?: string;
 };
 
 /** Меню сайту. На вузькому екрані згортається в кнопку. */
-export function Navigation({ items, activeHref }: NavigationProps) {
+export function Navigation({
+  items,
+  activeHref,
+  label = "Головна навігація",
+  menuLabel = "Меню",
+  closeLabel = "Закрити",
+}: NavigationProps) {
   const [open, setOpen] = useState(false);
   const listId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -46,8 +58,8 @@ export function Navigation({ items, activeHref }: NavigationProps) {
   }, [open]);
 
   return (
-    <nav aria-label="Головна навігація" className="relative w-full">
-      <div className="flex justify-end md:hidden">
+    <nav aria-label={label} className="relative w-full">
+      <div className="flex justify-end lg:hidden">
         <Button
           ref={toggleRef}
           variant="secondary"
@@ -55,11 +67,11 @@ export function Navigation({ items, activeHref }: NavigationProps) {
           aria-controls={listId}
           onClick={() => setOpen((value) => !value)}
         >
-          {open ? "Закрити" : "Меню"}
+          {open ? closeLabel : menuLabel}
         </Button>
       </div>
       <ul id={listId} className={`${list} ${open ? "flex" : "hidden"}`}>
-        {items.map(({ label, href }) => {
+        {items.map(({ label: text, href }) => {
           const active = href === activeHref;
           return (
             <li key={href}>
@@ -69,7 +81,7 @@ export function Navigation({ items, activeHref }: NavigationProps) {
                 className={`${item} ${active ? itemActive : itemDefault}`}
                 onClick={() => setOpen(false)}
               >
-                {label}
+                {text}
               </Link>
             </li>
           );

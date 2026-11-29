@@ -5,7 +5,7 @@ const base =
 
 const states = {
   default: "border-ink-muted bg-surface text-ink hover:border-ink",
-  error: "border-danger bg-surface text-ink",
+  error: "border-danger bg-surface text-ink hover:bg-canvas",
   disabled: "cursor-not-allowed border-dashed border-ink-muted bg-canvas text-ink-muted",
 };
 

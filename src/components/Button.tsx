@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useId, type ComponentProps, type MouseEvent } from "react";
 
 const base =
@@ -29,6 +30,8 @@ export type ButtonProps = Omit<ComponentProps<"button">, "disabled"> & {
   disabled?: boolean;
   /** Пояснення під вимкненою кнопкою: чому дія недоступна. */
   disabledHint?: string;
+  /** Адреса переходу. З нею кнопка стає посиланням (крім вимкненого стану). */
+  href?: string;
 };
 
 /** Кнопка дизайн-системи. */
@@ -37,6 +40,7 @@ export function Button({
   size = "md",
   disabled = false,
   disabledHint = "Зараз ця дія недоступна.",
+  href,
   type = "button",
   className,
   onClick,
@@ -57,14 +61,31 @@ export function Button({
     onClick?.(event);
   }
 
+  const classes = [base, sizes[size], disabled ? disabledStyle : variants[variant], className]
+    .filter(Boolean)
+    .join(" ");
+
+  // Перехід є посиланням. Вимкнений перехід лишається кнопкою з поясненням.
+  if (href !== undefined && !disabled) {
+    return (
+      <Link
+        {...(props as Omit<ComponentProps<typeof Link>, "href">)}
+        href={href}
+        className={classes}
+        aria-describedby={describedBy}
+        onClick={onClick as unknown as ComponentProps<typeof Link>["onClick"]}
+      >
+        {children}
+      </Link>
+    );
+  }
+
   return (
     <span className="inline-flex flex-col items-center gap-2">
       <button
         {...props}
         type={type}
-        className={[base, sizes[size], disabled ? disabledStyle : variants[variant], className]
-          .filter(Boolean)
-          .join(" ")}
+        className={classes}
         aria-disabled={disabled || undefined}
         aria-describedby={
           [describedBy, showHint ? hintId : undefined].filter(Boolean).join(" ") || undefined
