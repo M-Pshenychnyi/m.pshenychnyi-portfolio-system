@@ -1,0 +1,83 @@
+"use client";
+
+import { useId, type ComponentProps, type MouseEvent } from "react";
+
+const base =
+  "inline-flex items-center justify-center rounded-control border font-body transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+
+const sizes = {
+  md: "px-6 py-3 text-body",
+  lg: "px-8 py-4 text-lead",
+};
+
+const variants = {
+  primary:
+    "cursor-pointer border-ink bg-accent text-ink hover:bg-ink hover:text-canvas",
+  secondary:
+    "cursor-pointer border-ink-muted text-ink hover:border-ink hover:bg-accent",
+};
+
+const disabledStyle =
+  "cursor-not-allowed border-dashed border-ink-muted bg-surface text-ink-muted";
+
+export type ButtonProps = Omit<ComponentProps<"button">, "disabled"> & {
+  /** Вигляд: основна дія або другорядна. */
+  variant?: keyof typeof variants;
+  /** Розмір: звичайний (md) або великий (lg). */
+  size?: keyof typeof sizes;
+  /** Вимикає дію. Кнопка лишається у фокусі (aria-disabled). */
+  disabled?: boolean;
+  /** Пояснення під вимкненою кнопкою: чому дія недоступна. */
+  disabledHint?: string;
+};
+
+/** Кнопка дизайн-системи. */
+export function Button({
+  variant = "primary",
+  size = "md",
+  disabled = false,
+  disabledHint = "Зараз ця дія недоступна.",
+  type = "button",
+  className,
+  onClick,
+  "aria-describedby": describedBy,
+  children,
+  ...props
+}: ButtonProps) {
+  const hintId = useId();
+  const showHint = disabled && disabledHint !== "";
+
+  function handleClick(event: MouseEvent<HTMLButtonElement>) {
+    if (disabled) {
+      // Блокує і власну дію, і відправлення форми (зокрема з клавіатури).
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    onClick?.(event);
+  }
+
+  return (
+    <span className="inline-flex flex-col items-center gap-2">
+      <button
+        {...props}
+        type={type}
+        className={[base, sizes[size], disabled ? disabledStyle : variants[variant], className]
+          .filter(Boolean)
+          .join(" ")}
+        aria-disabled={disabled || undefined}
+        aria-describedby={
+          [describedBy, showHint ? hintId : undefined].filter(Boolean).join(" ") || undefined
+        }
+        onClick={handleClick}
+      >
+        {children}
+      </button>
+      {showHint && (
+        <span id={hintId} className="font-body text-caption text-ink-muted">
+          {disabledHint}
+        </span>
+      )}
+    </span>
+  );
+}
