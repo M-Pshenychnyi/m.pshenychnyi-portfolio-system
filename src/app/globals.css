@@ -1,1 +1,61 @@
 @import "tailwindcss";
+
+/*
+  Токени дизайн-системи. Єдине джерело значень.
+  static: усі змінні потрапляють у CSS, щоб їх бачила сторінка токенів у Storybook.
+  Відступи не оголошуємо: беремо кроки 2, 3, 4, 6, 8 (8, 12, 16, 24, 32 px).
+*/
+@theme static {
+  /* Кольори за ролями */
+  --color-*: initial;
+  --color-canvas: #efe9e4;
+  --color-surface: #f7f4f2;
+  --color-line: #c4bdb8;
+  --color-accent: #d6d0cc;
+  --color-ink: #0b0b1f;
+  --color-ink-muted: #55525e;
+  --color-danger: #a61b3c;
+
+  /* Розміри тексту */
+  --text-*: initial;
+  --text-caption: 16px;
+  --text-caption--line-height: 24px;
+  --text-caption--letter-spacing: 0em;
+  --text-caption--font-weight: 400;
+  --text-body: 24px;
+  --text-body--line-height: 29px;
+  --text-body--letter-spacing: 0em;
+  --text-body--font-weight: 400;
+  --text-lead: 32px;
+  --text-lead--line-height: 38px;
+  --text-lead--letter-spacing: 0em;
+  --text-lead--font-weight: 400;
+  --text-heading: 40px;
+  --text-heading--line-height: 48px;
+  --text-heading--letter-spacing: 0em;
+  --text-heading--font-weight: 600;
+  --text-display: 64px;
+  --text-display--line-height: 77px;
+  --text-display--letter-spacing: 0em;
+  --text-display--font-weight: 600;
+
+  /* Шрифти (змінні --next-font-* задає fonts.ts) */
+  --font-*: initial;
+  --font-display: var(--next-font-display), sans-serif; /* лише латиниця */
+  --font-lead: var(--next-font-lead), sans-serif;
+  --font-body: var(--next-font-body), sans-serif;
+
+  /* Радіуси */
+  --radius-*: initial;
+  --radius-control: 9999px; /* кнопки й поля */
+  --radius-card: 0px; /* картки */
+
+  /* Пропорції картинок */
+  --aspect-cover: 4 / 3;
+  --aspect-portrait: 3 / 4;
+  --aspect-logo: 8 / 3;
+
+  /* Лише для сторінок, не для компонентів */
+  --container-page: 1280px;
+  --spacing-section: 120px;
+}

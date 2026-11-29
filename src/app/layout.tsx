@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { fontVariables } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,8 +10,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="uk">
-      <body>{children}</body>
+    <html lang="uk" className={fontVariables.join(" ")}>
+      <body className="font-body">{children}</body>
     </html>
   );
 }

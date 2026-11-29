@@ -4,6 +4,16 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // Коротка адреса /storybook веде на index.html, інакше Storybook не знаходить свої файли.
+  async redirects() {
+    return [
+      {
+        source: "/storybook",
+        destination: "/storybook/index.html",
+        permanent: false,
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

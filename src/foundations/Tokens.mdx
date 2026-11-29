@@ -1,9 +1,99 @@
-import { Meta } from "@storybook/addon-docs/blocks";
+import {
+  Meta,
+  ColorPalette,
+  ColorItem,
+  Typeset,
+} from "@storybook/addon-docs/blocks";
 
 <Meta title="Foundations/Tokens" />
 
 # Токени
 
-Токени дизайн-системи ще не додані.
+Усі значення задані в блоці `@theme` у файлі `src/app/globals.css`.
 
-Тут з'являться кольори, шрифти, радіуси, пропорції картинок і відступи, щойно вони будуть затверджені й записані в блок `@theme` у файлі `src/app/globals.css`.
+## Кольори
+
+<ColorPalette>
+  <ColorItem title="canvas" subtitle="фон сторінки" colors={{ canvas: "var(--color-canvas)" }} />
+  <ColorItem title="surface" subtitle="поверхня, картки й поля" colors={{ surface: "var(--color-surface)" }} />
+  <ColorItem title="line" subtitle="розділювачі й рамки карток" colors={{ line: "var(--color-line)" }} />
+  <ColorItem title="accent" subtitle="акцентна заливка" colors={{ accent: "var(--color-accent)" }} />
+  <ColorItem title="ink" subtitle="текст" colors={{ ink: "var(--color-ink)" }} />
+  <ColorItem title="ink-muted" subtitle="приглушений текст" colors={{ "ink-muted": "var(--color-ink-muted)" }} />
+  <ColorItem title="danger" subtitle="помилка" colors={{ danger: "var(--color-danger)" }} />
+</ColorPalette>
+
+## Шрифти
+
+### font-display · text-display, text-heading
+
+Schibsted Grotesk не має кирилиці: тільки латиниця.
+
+<Typeset
+  fontFamily="var(--font-display)"
+  fontSizes={["var(--text-display)"]}
+  fontWeight="var(--text-display--font-weight)"
+  sampleText="UI/UX Designer"
+/>
+
+### font-lead · text-lead
+
+<Typeset
+  fontFamily="var(--font-lead)"
+  fontSizes={["var(--text-lead)"]}
+  fontWeight="var(--text-lead--font-weight)"
+  sampleText="Роблю сайти для локального бізнесу"
+/>
+
+### font-body · text-body, text-caption
+
+<Typeset
+  fontFamily="var(--font-body)"
+  fontSizes={["var(--text-body)", "var(--text-caption)"]}
+  fontWeight="var(--text-body--font-weight)"
+  sampleText="Зв’язатися зі мною"
+/>
+
+### Стилі тексту разом з висотою рядка
+
+<div className="flex flex-col gap-4 bg-canvas p-6 text-ink">
+  <div className="font-display text-display">text-display</div>
+  <div className="font-display text-heading">text-heading</div>
+  <div className="font-lead text-lead">text-lead: приклад тексту</div>
+  <div className="font-body text-body">text-body: приклад тексту</div>
+  <div className="font-body text-caption">text-caption: приклад тексту</div>
+</div>
+
+## Радіуси
+
+<div className="grid grid-cols-2 gap-4 bg-canvas p-6 font-body text-caption text-ink">
+  <div className="rounded-control border border-ink bg-accent p-4">rounded-control</div>
+  <div className="rounded-card border border-line bg-surface p-4">rounded-card</div>
+</div>
+
+## Пропорції картинок
+
+<div className="grid grid-cols-3 items-start gap-4 bg-canvas p-6 font-body text-caption text-ink">
+  <div className="aspect-cover border border-line bg-surface p-2">aspect-cover</div>
+  <div className="aspect-portrait border border-line bg-surface p-2">aspect-portrait</div>
+  <div className="aspect-logo border border-line bg-surface p-2">aspect-logo</div>
+</div>
+
+## Відступи
+
+Окремих токенів немає: беремо тільки ці кроки.
+
+<div className="flex items-end gap-6 bg-canvas p-6 font-body text-caption text-ink">
+  <div><div className="h-2 w-2 bg-ink" />2</div>
+  <div><div className="h-3 w-3 bg-ink" />3</div>
+  <div><div className="h-4 w-4 bg-ink" />4</div>
+  <div><div className="h-6 w-6 bg-ink" />6</div>
+  <div><div className="h-8 w-8 bg-ink" />8</div>
+</div>
+
+## Лише для сторінок
+
+Не використовуються в компонентах.
+
+- `max-w-page` (`--container-page`): ширина контенту сторінки.
+- `py-section` (`--spacing-section`): відстань між великими секціями.
