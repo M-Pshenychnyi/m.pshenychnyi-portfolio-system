@@ -70,9 +70,10 @@
 
 ### FormField
 
-- Однорядкове поле з підписом зверху. Пропси: `label`, `defaultValue`, `error`, `errorText`, `disabled`, атрибути `input`.
+- Поле з підписом зверху: однорядкове (`input`) або багаторядкове (`multiline`, `textarea`, для повідомлення). Пропси: `label`, `defaultValue`, `error`, `errorText`, `errorPrefix`, `hint` (підказка під полем; поки є помилка, на її місці текст помилки), `disabled`, `multiline`, `rows`, `id`, `autoComplete`, інші атрибути `input` / `textarea`.
+- `id` стоїть на самому полі (для посилань `#id` зі зведення помилок); текст помилки має id `<id>-error` і прихований префікс `errorPrefix` («Помилка:», для EN `Error:`).
 - Стани: default, hover, focus, заповнене, помилка (`aria-invalid`, іконка й текст), disabled (атрибут `disabled`, помилка не показується).
-- Не для довгого тексту, списків і прапорців.
+- Не для списків і прапорців.
 
 ### WorkCard
 

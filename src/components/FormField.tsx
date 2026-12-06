@@ -1,7 +1,7 @@
-import { useId, type ComponentProps } from "react";
+import { useId, useLayoutEffect, useRef, type ComponentProps } from "react";
 
 const base =
-  "w-full rounded-control border px-6 py-3 font-body text-body placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+  "block w-full rounded-control border px-6 py-3 font-body text-body placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
 const states = {
   default: "border-ink-muted bg-surface text-ink hover:border-ink",
@@ -9,7 +9,7 @@ const states = {
   disabled: "cursor-not-allowed border-dashed border-ink-muted bg-canvas text-ink-muted",
 };
 
-export type FormFieldProps = Omit<ComponentProps<"input">, "size" | "defaultValue"> & {
+type CommonProps = {
   /** Підпис над полем. */
   label: string;
   /** Початкове значення поля. */
@@ -18,51 +18,129 @@ export type FormFieldProps = Omit<ComponentProps<"input">, "size" | "defaultValu
   error?: boolean;
   /** Текст помилки під полем. */
   errorText?: string;
+  /** Прихований префікс помилки для читачів екрана. */
+  errorPrefix?: string;
+  /** Підказка під полем. Поки показана помилка, підказки не видно. */
+  hint?: string;
 };
 
-/** Текстове поле з підписом. */
+type InputFieldProps = CommonProps &
+  Omit<ComponentProps<"input">, "size" | "defaultValue"> & {
+    /** Багаторядкове поле для довгого тексту. */
+    multiline?: false;
+  };
+
+type TextareaFieldProps = CommonProps &
+  Omit<ComponentProps<"textarea">, "defaultValue"> & {
+    /** Багаторядкове поле для довгого тексту. */
+    multiline: true;
+  };
+
+export type FormFieldProps = InputFieldProps | TextareaFieldProps;
+
+/** Текстове поле з підписом: однорядкове або багаторядкове. */
 export function FormField({
   label,
   error = false,
   errorText = "Перевірте це поле.",
+  errorPrefix = "Помилка:",
+  hint,
   disabled = false,
-  type = "text",
+  multiline = false,
   id,
   className,
   "aria-describedby": describedBy,
   ...props
 }: FormFieldProps) {
   const autoId = useId();
-  const inputId = id ?? autoId;
-  const errorId = `${inputId}-error`;
+  const fieldId = id ?? autoId;
+  const errorId = `${fieldId}-error`;
+  const hintId = `${fieldId}-hint`;
   // Вимкнене поле не показує помилку: виправити його не можна.
   const invalid = error && !disabled;
   const showErrorText = invalid && errorText !== "";
+  // Текст помилки стає на місце підказки.
+  const showHint = !showErrorText && Boolean(hint);
   const state = disabled ? "disabled" : invalid ? "error" : "default";
+
+  const shared = {
+    id: fieldId,
+    disabled,
+    className: [base, states[state], className].filter(Boolean).join(" "),
+    "aria-invalid": invalid || undefined,
+    "aria-describedby":
+      [describedBy, showErrorText ? errorId : undefined, showHint ? hintId : undefined]
+        .filter(Boolean)
+        .join(" ") || undefined,
+  };
 
   return (
     <div className="flex w-full flex-col gap-2">
-      <label htmlFor={inputId} className="font-body text-caption text-ink">
+      <label htmlFor={fieldId} className="font-body text-caption text-ink">
         {label}
       </label>
-      <input
-        {...props}
-        id={inputId}
-        type={type}
-        disabled={disabled}
-        className={[base, states[state], className].filter(Boolean).join(" ")}
-        aria-invalid={invalid || undefined}
-        aria-describedby={
-          [describedBy, showErrorText ? errorId : undefined].filter(Boolean).join(" ") || undefined
-        }
-      />
+      {multiline ? (
+        <PillTextarea
+          rows={3}
+          {...(props as Omit<ComponentProps<"textarea">, "defaultValue">)}
+          {...shared}
+          className={`${shared.className} resize-none`}
+        />
+      ) : (
+        <input
+          type="text"
+          {...(props as Omit<ComponentProps<"input">, "size" | "defaultValue">)}
+          {...shared}
+        />
+      )}
       {showErrorText && (
         <p id={errorId} className="flex items-start gap-2 font-body text-caption text-danger">
           <ErrorIcon />
-          <span>{errorText}</span>
+          <span>
+            {errorPrefix && <span className="sr-only">{errorPrefix} </span>}
+            {errorText}
+          </span>
+        </p>
+      )}
+      {showHint && (
+        <p id={hintId} className="font-body text-caption text-ink-muted">
+          {hint}
         </p>
       )}
     </div>
+  );
+}
+
+/**
+ * Багаторядкове поле у формі пігулки. Радіус дорівнює половині висоти, тож прямі
+ * верхня й нижня лінії починаються на цій відстані від країв. Бічний відступ теж
+ * дорівнює половині висоти й перераховується, коли змінюється висота (наприклад, після завантаження шрифту):
+ * текст завжди стоїть між прямими лініями й не заходить у заокруглення.
+ */
+function PillTextarea({ ref, ...props }: ComponentProps<"textarea">) {
+  const localRef = useRef<HTMLTextAreaElement>(null);
+
+  useLayoutEffect(() => {
+    const element = localRef.current;
+    if (!element) return;
+    const update = () => {
+      element.style.paddingInline = `${element.offsetHeight / 2}px`;
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <textarea
+      {...props}
+      ref={(element) => {
+        localRef.current = element;
+        if (typeof ref === "function") return ref(element);
+        if (ref) ref.current = element;
+      }}
+    />
   );
 }
 

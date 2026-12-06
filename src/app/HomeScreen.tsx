@@ -5,6 +5,7 @@ import { type Language } from "@/components/LanguageSwitch";
 import { About } from "@/components/sections/About";
 import { Cases } from "@/components/sections/Cases";
 import { Contact } from "@/components/sections/Contact";
+import { type ContactFormTexts } from "@/components/sections/ContactForm";
 import { Footer } from "@/components/sections/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { Nav } from "@/components/sections/Nav";
@@ -65,6 +66,28 @@ const serviceItems = [
   },
 ];
 
+// Тексти форми заявки дослівно з таблиці власника; англійських ще немає.
+const contactForm: ContactFormTexts = {
+  labels: { name: "Ім'я", email: "Пошта", message: "Повідомлення" },
+  messageHint: "до 1000 символів",
+  submit: "Надіслати заявку",
+  submitting: "Надсилаю заявку…",
+  note: "Відповім на Вашу пошту протягом доби.",
+  summaryTitle: "Заявку не надіслано",
+  errors: {
+    nameEmpty: "Введіть ім'я",
+    emailEmpty: "Введіть пошту",
+    emailFormat: "Пошта має бути у форматі name@example.com",
+    messageEmpty: "Введіть повідомлення",
+    messageTooLong: "Повідомлення має бути до 1000 символів. Зараз: {N}.",
+  },
+  trapLabel: "Не заповнюйте це поле",
+  success: "Заявку надіслано. Я прочитаю Ваше повідомлення і відповім на пошту протягом доби.",
+  failure:
+    "Заявку не надіслано через збій на сайті. Спробуйте ще раз або напишіть мені на m.pshenychnyi.design@gmail.com.",
+  failureEmail: "m.pshenychnyi.design@gmail.com",
+};
+
 // Пункти меню ведуть на якорі секцій.
 const menuIds = ["about", "services", "contact"] as const;
 
@@ -93,7 +116,7 @@ export function HomeScreen() {
           <Cases title={text.casesTitle} />
           <About title={text.aboutTitle} />
           <Services title={text.servicesTitle} items={serviceItems} />
-          <Contact title={text.contactTitle} />
+          <Contact title={text.contactTitle} form={contactForm} />
         </main>
         <Footer />
       </div>
