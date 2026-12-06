@@ -45,3 +45,6 @@ storybook-static
 
 # storybook build output
 /public/storybook
+
+.vercel
+.env*
