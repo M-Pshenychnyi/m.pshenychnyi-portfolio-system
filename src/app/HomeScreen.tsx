@@ -52,6 +52,10 @@ const texts = {
   },
 };
 
+// Абзац «Про мене» дослівно з docs/homepage.md; англійського ще немає.
+const aboutText =
+  "Якщо Вам потрібен лендинг для залучення нових клієнтів або оновлення існуючого сайту, я допоможу. Мене звати Михайло, я Junior UI/UX Designer. Закінчив курс UI/UX Designer у GoIT і шукаю першу роботу. На навчальних проєктах створював лендинги та робив редизайн сайтів. Мобільні застосунки на курсі теж створював. Працював у команді й самостійно. Готовий приєднатися до команди та розвивати свої навички.";
+
 // Картки послуг: нові тексти від власника (відрізняються від docs/homepage.md); англійських ще немає.
 const serviceItems = [
   {
@@ -116,7 +120,7 @@ export function HomeScreen() {
         <main>
           <Hero lead={text.lead} writeMe={text.writeMe} viewCases={text.viewCases} portraitAlt={text.portrait} />
           <Cases title={text.casesTitle} />
-          <About title={text.aboutTitle} />
+          <About title={text.aboutTitle} text={aboutText} />
           <Services title={text.servicesTitle} items={serviceItems} />
           <Contact title={text.contactTitle} form={contactForm} />
         </main>
