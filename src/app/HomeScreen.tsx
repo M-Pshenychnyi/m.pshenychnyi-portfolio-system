@@ -1,19 +1,22 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
-import portrait from "@/assets/portrait.webp";
-import { Button } from "@/components/Button";
-import { LanguageSwitch, type Language } from "@/components/LanguageSwitch";
-import { Logo } from "@/components/Logo";
-import { Navigation } from "@/components/Navigation";
+import { type Language } from "@/components/LanguageSwitch";
+import { About } from "@/components/sections/About";
+import { Cases } from "@/components/sections/Cases";
+import { Contact } from "@/components/sections/Contact";
+import { Footer } from "@/components/sections/Footer";
+import { Hero } from "@/components/sections/Hero";
+import { Nav } from "@/components/sections/Nav";
+import { Services } from "@/components/sections/Services";
 
 // Позиціонування й роль узяті з плану сайту; англійські тексти зі старого сайту.
+// Заголовки нових секцій поки лише українські: англійських текстів ще немає.
 const texts = {
   uk: {
-    cases: "Кейси",
     about: "Про мене",
-    contacts: "Контакти",
+    services: "Послуги",
+    contact: "Контакти",
     write: "Написати",
     lead: "Роблю сайти для локального бізнесу, після яких відвідувач записується, дзвонить або приходить.",
     writeMe: "Написати мені",
@@ -22,11 +25,15 @@ const texts = {
     navigation: "Головна навігація",
     menu: "Меню",
     close: "Закрити",
+    casesTitle: "Кейси",
+    aboutTitle: "Коротко про мене",
+    servicesTitle: "З чим я допомагаю",
+    contactTitle: "Розкажіть про проєкт",
   },
   en: {
-    cases: "Cases",
     about: "About me",
-    contacts: "Contacts",
+    services: "Services",
+    contact: "Contacts",
     write: "Write me",
     lead: "I design websites for local businesses that make visitors book, call or walk in.",
     writeMe: "Write to me",
@@ -35,11 +42,15 @@ const texts = {
     navigation: "Main navigation",
     menu: "Menu",
     close: "Close",
+    casesTitle: "Кейси",
+    aboutTitle: "Коротко про мене",
+    servicesTitle: "З чим я допомагаю",
+    contactTitle: "Розкажіть про проєкт",
   },
 };
 
-// Секції, на які ведуть якорі. Вміст з’явиться пізніше.
-const sections = ["cases", "about", "contacts"] as const;
+// Пункти меню ведуть на якорі секцій.
+const menuIds = ["about", "services", "contact"] as const;
 
 export function HomeScreen() {
   const [language, setLanguage] = useState<Language>("uk");
@@ -52,50 +63,23 @@ export function HomeScreen() {
   return (
     <div className="px-4 lg:px-8">
       <div className="mx-auto max-w-page">
-        <header className="flex flex-wrap items-center justify-between gap-4 py-4 xl:gap-8">
-          <Logo />
-          <div className="order-last w-full xl:order-none xl:ml-auto xl:w-auto">
-            <Navigation
-              label={text.navigation}
-              menuLabel={text.menu}
-              closeLabel={text.close}
-              items={sections.map((id) => ({ label: text[id], href: `#${id}` }))}
-            />
-          </div>
-          <div className="flex flex-wrap items-center gap-2 lg:gap-4 xl:gap-8">
-            <Button href="#contacts">{text.write}</Button>
-            <LanguageSwitch value={language} onChange={setLanguage} />
-          </div>
-        </header>
-
+        <Nav
+          items={menuIds.map((id) => ({ label: text[id], href: `#${id}` }))}
+          label={text.navigation}
+          menuLabel={text.menu}
+          closeLabel={text.close}
+          write={text.write}
+          language={language}
+          onLanguageChange={setLanguage}
+        />
         <main>
-          <section className="grid items-center gap-8 lg:grid-cols-2">
-            <div className="flex flex-col items-start gap-8">
-              <h1 className="font-display text-heading lg:text-display">UI/UX Designer</h1>
-              <p className="font-lead text-body lg:text-lead">{text.lead}</p>
-              <div className="flex flex-wrap gap-4 lg:gap-8">
-                <Button href="#contacts">{text.writeMe}</Button>
-                <Button href="#cases" variant="secondary">
-                  {text.viewCases}
-                </Button>
-              </div>
-            </div>
-            <Image
-              src={portrait}
-              alt={text.portrait}
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              loading="eager"
-              fetchPriority="high"
-              className="aspect-portrait w-full object-cover"
-            />
-          </section>
-
-          {sections.map((id) => (
-            <section key={id} id={id} className="py-section">
-              <h2 className="font-body text-heading">{text[id]}</h2>
-            </section>
-          ))}
+          <Hero lead={text.lead} writeMe={text.writeMe} viewCases={text.viewCases} portraitAlt={text.portrait} />
+          <Cases title={text.casesTitle} />
+          <About title={text.aboutTitle} />
+          <Services title={text.servicesTitle} />
+          <Contact title={text.contactTitle} />
         </main>
+        <Footer />
       </div>
     </div>
   );
