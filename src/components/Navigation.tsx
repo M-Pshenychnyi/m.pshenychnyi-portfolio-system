@@ -31,6 +31,10 @@ export type NavigationProps = {
   menuLabel?: string;
   /** Текст кнопки, що закриває меню. */
   closeLabel?: string;
+  /** Клас для `<nav>` замість стандартного `relative w-full`. Потрібен, щоб панель меню рівнялась за батьківським блоком (передати `static`). */
+  className?: string;
+  /** Додатковий клас кнопки «Меню» / «Закрити», наприклад `w-full`, щоб вирівняти її за розміром із сусідньою кнопкою. */
+  toggleClassName?: string;
 };
 
 /** Меню сайту. На вузькому екрані згортається в кнопку. */
@@ -40,6 +44,8 @@ export function Navigation({
   label = "Головна навігація",
   menuLabel = "Меню",
   closeLabel = "Закрити",
+  className = "relative w-full",
+  toggleClassName,
 }: NavigationProps) {
   const [open, setOpen] = useState(false);
   const listId = useId();
@@ -58,11 +64,13 @@ export function Navigation({
   }, [open]);
 
   return (
-    <nav aria-label={label} className="relative w-full">
-      <div className="flex justify-end lg:hidden">
+    <nav aria-label={label} className={className}>
+      {/* Кнопка лежить у span: щоб `w-full` спрацювало, блок розтягується на всю ширину. */}
+      <div className={toggleClassName ? "grid lg:hidden" : "flex justify-end lg:hidden"}>
         <Button
           ref={toggleRef}
           variant="secondary"
+          className={toggleClassName}
           aria-expanded={open}
           aria-controls={listId}
           onClick={() => setOpen((value) => !value)}

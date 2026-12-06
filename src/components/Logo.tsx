@@ -12,7 +12,7 @@ export function Logo({ href = "/" }: LogoProps) {
   return (
     <Link
       href={href}
-      className="block w-logo-compact shrink-0 rounded-control transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink xl:w-logo"
+      className="block w-logo-compact min-w-0 shrinkrounded-control transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink xl:w-logo"
     >
       <Image
         src={signature}

@@ -15,21 +15,27 @@ export function Hero({ lead, writeMe, viewCases, portraitAlt }: Props) {
       <div className="flex flex-col items-start gap-8">
         <h1 className="font-display text-heading lg:text-display">UI/UX Designer</h1>
         <p className="font-lead text-body lg:text-lead">{lead}</p>
-        <div className="flex flex-wrap gap-4 lg:gap-8">
-          <Button href="#contact">{writeMe}</Button>
-          <Button href="#cases" variant="secondary">
+        {/* Дві рівні колонки: розмір кнопок не залежить від довжини тексту (мови). */}
+        <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:gap-8">
+          <Button href="#contact" className="w-full">
+            {writeMe}
+          </Button>
+          <Button href="#cases" variant="secondary" className="w-full">
             {viewCases}
           </Button>
         </div>
       </div>
-      <Image
-        src={portrait}
-        alt={portraitAlt}
-        sizes="(min-width: 1024px) 50vw, 100vw"
-        loading="eager"
-        fetchPriority="high"
-        className="aspect-portrait w-full object-cover"
-      />
+      {/* relative: до цього блоку прив'язується рукописна нотатка (від lg) */}
+      <div className="relative">
+        <Image
+          src={portrait}
+          alt={portraitAlt}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          loading="eager"
+          fetchPriority="high"
+          className="aspect-portrait w-full object-cover"
+        />
+      </div>
     </section>
   );
 }

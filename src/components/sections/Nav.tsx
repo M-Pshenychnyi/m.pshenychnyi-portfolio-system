@@ -15,14 +15,29 @@ type Props = {
 
 export function Nav({ items, label, menuLabel, closeLabel, write, language, onLanguageChange }: Props) {
   return (
-    <header id="nav" className="flex flex-wrap items-center justify-between gap-4 py-4 xl:gap-8">
-      <Logo />
-      <div className="order-last w-full xl:order-none xl:ml-auto xl:w-auto">
-        <Navigation label={label} menuLabel={menuLabel} closeLabel={closeLabel} items={items} />
+    <header id="nav" className="relative flex flex-wrap items-center gap-4 py-4 xl:gap-8">
+      {/* До lg: перший рядок шапки, логотип ліворуч, мова праворуч (логотип може трохи стиснутись). Від lg блок «розчиняється». */}
+      <div className="flex w-full items-center justify-between gap-4 lg:contents">
+        <Logo />
+        <div className="shrink-0 lg:order-2 xl:order-3">
+          <LanguageSwitch value={language} onChange={onLanguageChange} />
+        </div>
       </div>
-      <div className="flex flex-wrap items-center gap-2 lg:gap-4 xl:gap-8">
-        <Button href="#contact">{write}</Button>
-        <LanguageSwitch value={language} onChange={onLanguageChange} />
+      {/* До lg: другий рядок шапки, «Написати» ліворуч, «Меню» праворуч. Від lg блок «розчиняється» (contents). */}
+      <div className="order-last grid w-full grid-cols-2 gap-4 lg:contents">
+        <Button href="#contact" className="w-full lg:order-1 lg:ml-auto lg:w-header-action xl:order-2 xl:ml-0">
+          {write}
+        </Button>
+        <div className="lg:order-last lg:w-full xl:order-1 xl:ml-auto xl:w-auto">
+          <Navigation
+            label={label}
+            menuLabel={menuLabel}
+            closeLabel={closeLabel}
+            items={items}
+            className="static"
+            toggleClassName="w-full"
+          />
+        </div>
       </div>
     </header>
   );
