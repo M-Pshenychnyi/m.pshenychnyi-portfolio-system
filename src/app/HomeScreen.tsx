@@ -49,6 +49,22 @@ const texts = {
   },
 };
 
+// Картки послуг: нові тексти від власника (відрізняються від docs/homepage.md); англійських ще немає.
+const serviceItems = [
+  {
+    title: "Сайт з нуля",
+    text: "Створюю структуру та дизайн сайту під Ваші цілі й аудиторію. Від першої ідеї до готового макета в Figma з продуманою навігацією та зрозумілим користувацьким досвідом.",
+  },
+  {
+    title: "Редизайн сайту",
+    text: "Оновлюю застарілі інтерфейси, покращую зручність використання та візуальний стиль. Допомагаю зробити сайт сучаснішим, швидшим і зрозумілішим для відвідувачів.",
+  },
+  {
+    title: "Лендинг",
+    text: "Проєктую односторінкові сайти для презентації послуг або продуктів. Структурую інформацію так, щоб відвідувач швидко зрозумів цінність пропозиції та виконав цільову дію.",
+  },
+];
+
 // Пункти меню ведуть на якорі секцій.
 const menuIds = ["about", "services", "contact"] as const;
 
@@ -76,7 +92,7 @@ export function HomeScreen() {
           <Hero lead={text.lead} writeMe={text.writeMe} viewCases={text.viewCases} portraitAlt={text.portrait} />
           <Cases title={text.casesTitle} />
           <About title={text.aboutTitle} />
-          <Services title={text.servicesTitle} />
+          <Services title={text.servicesTitle} items={serviceItems} />
           <Contact title={text.contactTitle} />
         </main>
         <Footer />
