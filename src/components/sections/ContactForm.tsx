@@ -24,6 +24,8 @@ export type ContactFormTexts = {
   submitting: string;
   note: string;
   summaryTitle: string;
+  /** Прихований префікс тексту помилки для читачів екрана: «Помилка:», «Error:». */
+  errorPrefix: string;
   errors: {
     nameEmpty: string;
     emailEmpty: string;
@@ -173,6 +175,7 @@ export function ContactForm({ texts }: Props) {
               defaultValue={state.values.name}
               error={Boolean(errors.name)}
               errorText={errors.name ? errorText(errors.name) : ""}
+              errorPrefix={texts.errorPrefix}
             />
             <FormField
               id={fieldId("email")}
@@ -183,6 +186,7 @@ export function ContactForm({ texts }: Props) {
               defaultValue={state.values.email}
               error={Boolean(errors.email)}
               errorText={errors.email ? errorText(errors.email) : ""}
+              errorPrefix={texts.errorPrefix}
             />
             <FormField
               multiline
@@ -193,6 +197,7 @@ export function ContactForm({ texts }: Props) {
               defaultValue={state.values.message}
               error={Boolean(errors.message)}
               errorText={errors.message ? errorText(errors.message) : ""}
+              errorPrefix={texts.errorPrefix}
             />
 
             {/* Пастка для ботів: людина її не бачить, не чує й не дістає клавішею Tab. */}
