@@ -30,6 +30,7 @@ const texts = {
     aboutTitle: "Коротко про мене",
     servicesTitle: "З чим я допомагаю",
     contactTitle: "Розкажіть про проєкт",
+    footerLinks: "Соцмережі",
   },
   en: {
     about: "About me",
@@ -47,6 +48,7 @@ const texts = {
     aboutTitle: "Коротко про мене",
     servicesTitle: "З чим я допомагаю",
     contactTitle: "Розкажіть про проєкт",
+    footerLinks: "Social links",
   },
 };
 
@@ -118,7 +120,7 @@ export function HomeScreen() {
           <Services title={text.servicesTitle} items={serviceItems} />
           <Contact title={text.contactTitle} form={contactForm} />
         </main>
-        <Footer />
+        <Footer label={text.footerLinks} />
       </div>
     </div>
   );
