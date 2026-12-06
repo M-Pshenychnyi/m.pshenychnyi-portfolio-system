@@ -81,16 +81,19 @@ export function Navigation({
       <ul id={listId} className={`${list} ${open ? "flex" : "hidden"}`}>
         {items.map(({ label: text, href }) => {
           const active = href === activeHref;
+          // Якір на тій самій сторінці (#id): звичайне <a>, бо next/link не прокручує,
+          // коли в адресі вже той самий якір.
+          const ItemLink = href.startsWith("#") ? "a" : Link;
           return (
             <li key={href}>
-              <Link
+              <ItemLink
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={`${item} ${active ? itemActive : itemDefault}`}
                 onClick={() => setOpen(false)}
               >
                 {text}
-              </Link>
+              </ItemLink>
             </li>
           );
         })}

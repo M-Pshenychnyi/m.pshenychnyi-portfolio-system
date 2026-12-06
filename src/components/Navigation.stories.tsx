@@ -4,7 +4,7 @@ import { Navigation } from "./Navigation";
 const items = [
   { label: "Кейси", href: "#cases" },
   { label: "Про мене", href: "#about" },
-  { label: "Контакти", href: "#contacts" },
+  { label: "Контакти", href: "#contact" },
 ];
 
 const description = `
@@ -14,7 +14,7 @@ const description = `
 
 | Параметр | Значення | За замовчуванням |
 |---|---|---|
-| \`items\` | список пунктів \`{ label, href }\` | немає, обов’язково передати |
+| \`items\` | список пунктів \`{ label, href }\`; пункт-якір (\`#id\`) стає звичайним \`<a>\` і прокручує до розділу щоразу, навіть коли цей якір уже в адресі | немає, обов’язково передати |
 | \`activeHref\` | адреса поточного пункту | немає активного пункту |
 | \`label\`, \`menuLabel\`, \`closeLabel\` | назва меню й тексти кнопки (для іншої мови) | «Головна навігація», «Меню», «Закрити» |
 | \`className\` | клас для \`<nav>\` замість стандартного \`relative w-full\`; \`static\` робить панель меню на вузькому екрані рівною за найближчим \`relative\`-предком (у шапці сайту) | \`relative w-full\` |
@@ -79,7 +79,7 @@ const meta = {
     activeHref: {
       control: {
         type: "select",
-        labels: { "#cases": "Кейси", "#about": "Про мене", "#contacts": "Контакти", "": "жоден" },
+        labels: { "#cases": "Кейси", "#about": "Про мене", "#contact": "Контакти", "": "жоден" },
       },
       options: [...items.map((item) => item.href), ""],
     },

@@ -15,8 +15,9 @@ export function Hero({ lead, writeMe, viewCases, portraitAlt }: Props) {
       <div className="flex flex-col items-start gap-8">
         <h1 className="font-display text-heading lg:text-display">UI/UX Designer</h1>
         <p className="font-lead text-body lg:text-lead">{lead}</p>
-        {/* Дві рівні колонки: розмір кнопок не залежить від довжини тексту (мови). */}
-        <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:gap-8">
+        {/* Дві рівні колонки: розмір кнопок не залежить від довжини тексту (мови).
+            На lg (1024–1279) колонка тексту вузька, текст кнопок не вміщається: кнопки одна під одною. */}
+        <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 xl:gap-8">
           <Button href="#contact" className="w-full">
             {writeMe}
           </Button>

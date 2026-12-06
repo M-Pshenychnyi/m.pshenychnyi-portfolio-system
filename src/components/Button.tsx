@@ -66,6 +66,22 @@ export function Button({
     .join(" ");
 
   // Перехід є посиланням. Вимкнений перехід лишається кнопкою з поясненням.
+  // Якір на тій самій сторінці (#id): звичайне <a>, бо next/link не прокручує,
+  // коли в адресі вже той самий якір.
+  if (href !== undefined && !disabled && href.startsWith("#")) {
+    return (
+      <a
+        {...(props as ComponentProps<"a">)}
+        href={href}
+        className={classes}
+        aria-describedby={describedBy}
+        onClick={onClick as unknown as ComponentProps<"a">["onClick"]}
+      >
+        {children}
+      </a>
+    );
+  }
+
   if (href !== undefined && !disabled) {
     return (
       <Link

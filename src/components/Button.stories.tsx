@@ -12,7 +12,7 @@ const description = `
 | \`size\` | \`md\` (звичайний), \`lg\` (великий) | \`md\` |
 | \`disabled\` | \`true\`, \`false\` | \`false\` |
 | \`disabledHint\` | текст пояснення; порожній рядок ховає його | «Зараз ця дія недоступна.» |
-| \`href\` | адреса переходу; з нею це посилання | немає |
+| \`href\` | адреса переходу; з нею це посилання. Якір на тій самій сторінці (\`#id\`) стає звичайним \`<a>\` і прокручує до розділу щоразу, навіть коли цей якір уже в адресі; інші адреси йдуть через \`next/link\` | немає |
 | \`children\` | текст кнопки | немає, обов’язково передати |
 
 Інші атрибути \`button\` (\`onClick\`, \`type\`, \`aria-*\`) передаються далі. \`type\` за замовчуванням \`button\`.
@@ -54,7 +54,7 @@ const description = `
 import { Button } from "@/components/Button";
 
 <Button onClick={send}>Надіслати</Button>
-<Button href="#contacts">Написати мені</Button>
+<Button href="#contact">Написати мені</Button>
 <Button variant="secondary" size="lg">Дивитись кейси</Button>
 <Button disabled disabledHint="Спершу заповніть форму.">Надіслати</Button>
 \`\`\`
