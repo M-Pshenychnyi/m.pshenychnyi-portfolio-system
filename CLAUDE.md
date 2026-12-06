@@ -114,6 +114,15 @@
 - Після зміни компонента в тому ж кроці онови його історію (`argTypes`, `args`) і документацію в Storybook.
 - Після зміни `@theme` онови `src/foundations/Tokens.mdx`.
 
+## Форма заявки
+
+- Форма в секції `#contact`: `src/components/sections/ContactForm.tsx`; перевірка полів і пастка для ботів: `src/lib/contactForm.ts`.
+- Серверна функція (Server Action): `submitContact` у `src/app/actions/contact.ts`. Після перевірки полів і пастки надсилає лист через Resend (`resend.emails.send()`), клієнт `Resend` створюється всередині функції.
+- Лист: від `Портфоліо <onboarding@resend.dev>`, кому `m.pshenychnyi.design@gmail.com`, `replyTo` — пошта відвідувача, тема «Заявка з сайту від [ім'я]», текст простим `text` без HTML.
+- Будь-який збій (немає ключа, виняток, `error` у відповіді Resend) повертає `status: "failure"`: форма лишається з введеним, над нею текст збою. Помилка йде в `console.error` на сервері, без ключа.
+- Ключ API: змінна `RESEND_API_KEY` у `.env.local` (локально) і в Environment Variables проєкту на Vercel. Ключ у код не пишемо.
+- Файли `.env*` не відкриваємо й не читаємо; вони в `.gitignore` і не відстежуються Git.
+
 ## Посилання
 
 - План сайту: [План сайту-портфоліо чернетка.md](<План сайту-портфоліо чернетка.md>)
