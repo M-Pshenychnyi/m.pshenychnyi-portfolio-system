@@ -16,6 +16,13 @@ export type SiteTexts = {
   menu: string;
   close: string;
   casesTitle: string;
+  homeAboutTitle: string;
+  homeAboutText: string;
+  homeAboutLink: string;
+  homeContactTitle: string;
+  homeContactMoreBefore: string;
+  homeContactMoreLink: string;
+  homeContactMoreAfter: string;
   aboutTitle: string;
   aboutBio: string;
   experienceTitle: string;
@@ -51,6 +58,14 @@ export const texts: Record<Language, SiteTexts> = {
     menu: "Меню",
     close: "Закрити",
     casesTitle: "Кейси",
+    homeAboutTitle: "Коротко про мене",
+    homeAboutText:
+      "Я починаю свій шлях у дизайні інтерфейсів і хочу допомагати власникам малого бізнесу залучати нових клієнтів і розвивати свою справу. Активно розвиваюся в напрямку AI, бо вважаю, що за ним майбутнє.",
+    homeAboutLink: "Більше про мене",
+    homeContactTitle: "Розкажіть про проєкт",
+    homeContactMoreBefore: "Інші способи зв'язку — на сторінці „",
+    homeContactMoreLink: "Контакти",
+    homeContactMoreAfter: "“",
     aboutTitle: "Привіт, я Михайло Пшеничний, Junior UI/UX дизайнер",
     aboutBio:
       "Я починаю свій шлях у дизайні інтерфейсів і хочу допомагати власникам малого бізнесу залучати нових клієнтів і розвивати свою справу. Активно розвиваюся в напрямку AI, бо вважаю, що за ним майбутнє. Сайти програмую за допомогою Claude. Шукаю своє місце в команді професіоналів або проєкти, де зможу бути корисним Вашому бізнесу.",
@@ -120,6 +135,14 @@ export const texts: Record<Language, SiteTexts> = {
     menu: "Menu",
     close: "Close",
     casesTitle: "Cases",
+    homeAboutTitle: "Briefly about me",
+    homeAboutText:
+      "I am starting my path in interface design and want to help small business owners attract new clients and grow their business. I am actively developing my AI skills, because I believe it is the future.",
+    homeAboutLink: "More about me",
+    homeContactTitle: "Tell me about your project",
+    homeContactMoreBefore: "Other ways to get in touch are on the “",
+    homeContactMoreLink: "Contacts",
+    homeContactMoreAfter: "” page",
     aboutTitle: "Hi, I'm Mykhailo Pshenychnyi, a Junior UI/UX Designer",
     aboutBio:
       "I am starting my path in interface design and want to help small business owners attract new clients and grow their business. I am actively developing my AI skills, because I believe it is the future. I build websites with the help of Claude. I am looking for my place in a team of professionals, or for projects where I can be useful to your business.",
