@@ -4,7 +4,7 @@ import portrait from "@/assets/portrait.webp";
 type Props = { title: string; text: string; portraitAlt: string };
 
 // Сторінка /about. Колонки як на головній (hero): до 1024 фото під текстом на всю ширину,
-// від 1024 текст ліворуч, фото праворуч, верхні краї вирівняні. На 768 ширина тексту обмежена трьома чвертями контенту.
+// від 1024 фото ліворуч, текст праворуч, верхні краї вирівняні. На 768 ширина тексту обмежена трьома чвертями контенту.
 export function About({ title, text, portraitAlt }: Props) {
   return (
     <section id="about" className="grid items-start gap-8 pb-section lg:grid-cols-2 lg:pt-section">
@@ -18,7 +18,7 @@ export function About({ title, text, portraitAlt }: Props) {
         sizes="(min-width: 1024px) 50vw, 100vw"
         loading="eager"
         fetchPriority="high"
-        className="aspect-portrait w-full object-cover"
+        className="aspect-portrait w-full object-cover lg:order-first"
       />
     </section>
   );
