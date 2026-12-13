@@ -1,13 +1,9 @@
 import { Logo } from "@/components/Logo";
+import { socialLinks } from "@/lib/socialLinks";
 
 type Props = { label: string };
 
 const year = "2026";
-
-const links = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/mykhailo-pshenychnyi-b47954407/" },
-  { label: "Behance", href: "https://www.behance.net/pshenychnyi_designe/" },
-];
 
 const linkStyle =
   "rounded-control underline hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
@@ -25,7 +21,7 @@ export function Footer({ label }: Props) {
       </div>
       <nav aria-label={label}>
         <ul className="flex flex-col gap-4 md:flex-row md:gap-6">
-          {links.map((link) => (
+          {socialLinks.map((link) => (
             <li key={link.href}>
               <a href={link.href} className={linkStyle}>
                 {link.label}

@@ -129,6 +129,7 @@
 - План сайту: [План сайту-портфоліо чернетка.md](<План сайту-портфоліо чернетка.md>)
 - Опис головної сторінки (секції, id, поведінка на 375, 768, 1024, 1440): [docs/homepage.md](docs/homepage.md)
 - Опис сторінки «Про мене» (`/about`): [docs/about.md](docs/about.md)
+- Опис сторінки «Контакти» (`/contact`): [docs/contact.md](docs/contact.md)
 - Спільне для всіх сторінок (навігація, футер): [docs/layout.md](docs/layout.md)
 - Storybook локально: `npm run storybook`, http://localhost:6006. На опублікованому сайті: шлях `/storybook`.
 - Токени: [src/foundations/Tokens.mdx](src/foundations/Tokens.mdx) (`Foundations/Tokens`); компоненти: `Components/<Назва>`.
