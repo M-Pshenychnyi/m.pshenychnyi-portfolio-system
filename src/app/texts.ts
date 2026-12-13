@@ -17,7 +17,12 @@ export type SiteTexts = {
   close: string;
   casesTitle: string;
   aboutTitle: string;
-  aboutText: string;
+  aboutBio: string;
+  experienceTitle: string;
+  experienceText: string;
+  factsTitle: string;
+  factItems: string[];
+  aboutCtaText: string;
   servicesTitle: string;
   serviceItems: Service[];
   contactTitle: string;
@@ -43,9 +48,20 @@ export const texts: Record<Language, SiteTexts> = {
     menu: "Меню",
     close: "Закрити",
     casesTitle: "Кейси",
-    aboutTitle: "Коротко про мене",
-    aboutText:
-      "Якщо Вам потрібен лендинг для залучення нових клієнтів або оновлення існуючого сайту, я допоможу. Мене звати Михайло, я Junior UI/UX Designer. Закінчив курс UI/UX Designer у GoIT і шукаю першу роботу. На навчальних проєктах створював лендинги та робив редизайн сайтів. Мобільні застосунки на курсі теж створював. Працював у команді й самостійно. Готовий приєднатися до команди та розвивати свої навички.",
+    aboutTitle: "Привіт, я Михайло Пшеничний, Junior UI/UX дизайнер",
+    aboutBio:
+      "Я починаю свій шлях у дизайні інтерфейсів і хочу допомагати власникам малого бізнесу залучати нових клієнтів і розвивати свою справу. Активно розвиваюся в напрямку AI, бо вважаю, що за ним майбутнє. Сайти програмую за допомогою Claude. Шукаю своє місце в команді професіоналів або проєкти, де зможу бути корисним Вашому бізнесу.",
+    experienceTitle: "Досвід",
+    experienceText:
+      "Мій досвід поки що навчальний: я пройшов курс UI/UX Designer у GoIT і зібрав у портфоліо два кейси. Перший кейс — редизайн сайту барбершопу. Другий — мобільний застосунок HealthMate, який ми робили вдвох: я відповідав за персону користувача, сценарії взаємодії (user flow) і діаграми станів.",
+    factsTitle: "Кілька фактів про мене",
+    factItems: [
+      "Я дизайнер-початківець рівня Junior і зараз шукаю перші проєкти.",
+      "Розвиваюся в напрямку AI: програмую сайти за допомогою Claude.",
+      "Готовий працювати в команді або напряму з власниками малого бізнесу.",
+    ],
+    aboutCtaText:
+      "Якщо Ви шукаєте дизайнера в команду або хочете залучити більше клієнтів у свій бізнес, напишіть мені.",
     servicesTitle: "З чим я допомагаю",
     serviceItems: [
       {
@@ -98,9 +114,20 @@ export const texts: Record<Language, SiteTexts> = {
     menu: "Menu",
     close: "Close",
     casesTitle: "Cases",
-    aboutTitle: "A little about me",
-    aboutText:
-      "If you need a landing page to attract new clients or want to refresh your existing website, I can help. My name is Mykhailo, and I am a Junior UI/UX Designer. I completed the UI/UX Designer course at GoIT and I am looking for my first job. In my study projects, I designed landing pages and redesigned websites. I also created mobile apps during the course. I have worked both in a team and on my own. I am ready to join a team and keep growing my skills.",
+    aboutTitle: "Hi, I'm Mykhailo Pshenychnyi, a Junior UI/UX Designer",
+    aboutBio:
+      "I am starting my path in interface design and want to help small business owners attract new clients and grow their business. I am actively developing my AI skills, because I believe it is the future. I build websites with the help of Claude. I am looking for my place in a team of professionals, or for projects where I can be useful to your business.",
+    experienceTitle: "Experience",
+    experienceText:
+      "My experience so far comes from study: I completed the UI/UX Designer course at GoIT and put two case studies in my portfolio. The first is a redesign of a barbershop website. The second is HealthMate, a mobile app that two of us worked on: I was responsible for the user persona, user flows and state diagrams.",
+    factsTitle: "A few facts about me",
+    factItems: [
+      "I am a Junior designer, just starting out, and I am looking for my first projects.",
+      "I am developing my AI skills: I build websites with the help of Claude.",
+      "I am ready to work in a team or directly with small business owners.",
+    ],
+    aboutCtaText:
+      "If you are looking for a designer for your team, or want to attract more clients to your business, write to me.",
     servicesTitle: "How I can help",
     serviceItems: [
       {

@@ -1,0 +1,25 @@
+import Image from "next/image";
+import portrait from "@/assets/portrait.webp";
+
+type Props = { title: string; bio: string; portraitAlt: string };
+
+// Сторінка /about, вступ. До 768 фото на всю ширину, від 768 фото на половину контенту, текст під ним.
+// Від 1024 фото ліворуч, текст праворуч.
+export function AboutIntro({ title, bio, portraitAlt }: Props) {
+  return (
+    <section id="about-intro" className="grid items-start gap-8 pb-section lg:grid-cols-2 lg:pt-section">
+      <Image
+        src={portrait}
+        alt={portraitAlt}
+        sizes="(min-width: 768px) 50vw, 100vw"
+        loading="eager"
+        fetchPriority="high"
+        className="aspect-portrait w-full object-cover md:w-1/2 lg:w-full"
+      />
+      <div className="flex flex-col gap-8">
+        <h1 className="font-body text-heading">{title}</h1>
+        <p className="font-body text-body">{bio}</p>
+      </div>
+    </section>
+  );
+}
