@@ -46,7 +46,7 @@ type Props = { texts: ContactFormTexts };
 const fieldId = (field: ContactField) => `contact-${field}`;
 
 const linkStyle =
-  "rounded-control underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+  "rounded-control underline hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
 // Збій мережі чи сервера не має зламати сторінку: показуємо текст збою, введене лишається.
 async function sendContact(prev: ContactState, formData: FormData): Promise<ContactState> {
