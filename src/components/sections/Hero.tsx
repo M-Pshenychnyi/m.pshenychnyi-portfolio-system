@@ -18,7 +18,7 @@ export function Hero({ lead, writeMe, viewCases, portraitAlt }: Props) {
         {/* Дві рівні колонки: розмір кнопок не залежить від довжини тексту (мови).
             На lg (1024–1279) колонка тексту вузька, текст кнопок не вміщається: кнопки одна під одною. */}
         <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 xl:gap-8">
-          <Button href="#contact" className="w-full">
+          <Button href="/contact" className="w-full">
             {writeMe}
           </Button>
           <Button href="#cases" variant="secondary" className="w-full">

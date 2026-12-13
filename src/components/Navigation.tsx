@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "./Button";
 
@@ -49,6 +50,7 @@ export function Navigation({
 }: NavigationProps) {
   const [open, setOpen] = useState(false);
   const listId = useId();
+  const pathname = usePathname();
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -81,9 +83,10 @@ export function Navigation({
       <ul id={listId} className={`${list} ${open ? "flex" : "hidden"}`}>
         {items.map(({ label: text, href }) => {
           const active = href === activeHref;
-          // Якір на тій самій сторінці (#id): звичайне <a>, бо next/link не прокручує,
+          // Якір на тій самій сторінці (#id, а на головній і /#id): звичайне <a>, бо next/link не прокручує,
           // коли в адресі вже той самий якір.
-          const ItemLink = href.startsWith("#") ? "a" : Link;
+          const samePageAnchor = href.startsWith("#") || (href.startsWith("/#") && pathname === "/");
+          const ItemLink = samePageAnchor ? "a" : Link;
           return (
             <li key={href}>
               <ItemLink

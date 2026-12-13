@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useId, type ComponentProps, type MouseEvent } from "react";
 
 const base =
@@ -49,6 +50,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const hintId = useId();
+  const pathname = usePathname();
   const showHint = disabled && disabledHint !== "";
 
   function handleClick(event: MouseEvent<HTMLButtonElement>) {
@@ -66,9 +68,10 @@ export function Button({
     .join(" ");
 
   // Перехід є посиланням. Вимкнений перехід лишається кнопкою з поясненням.
-  // Якір на тій самій сторінці (#id): звичайне <a>, бо next/link не прокручує,
+  // Якір на тій самій сторінці (#id, а на головній і /#id): звичайне <a>, бо next/link не прокручує,
   // коли в адресі вже той самий якір.
-  if (href !== undefined && !disabled && href.startsWith("#")) {
+  const samePageAnchor = href?.startsWith("#") || (href?.startsWith("/#") && pathname === "/");
+  if (href !== undefined && !disabled && samePageAnchor) {
     return (
       <a
         {...(props as ComponentProps<"a">)}

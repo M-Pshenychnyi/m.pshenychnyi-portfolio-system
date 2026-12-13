@@ -111,7 +111,8 @@ export function ContactForm({ texts }: Props) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div role="status" className="font-body text-body text-ink">
+      {/* empty:absolute: порожній блок не додає проміжок над формою, але лишається на сторінці для програм читання. */}
+      <div role="status" className="font-body text-body text-ink empty:absolute">
         {state.status === "success" && <p>{texts.success}</p>}
         {state.status === "failure" && (
           <p>

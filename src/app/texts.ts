@@ -21,6 +21,7 @@ export type SiteTexts = {
   servicesTitle: string;
   serviceItems: Service[];
   contactTitle: string;
+  contactEmailLabel: string;
   contactForm: ContactFormTexts;
   footerLinks: string;
 };
@@ -61,6 +62,7 @@ export const texts: Record<Language, SiteTexts> = {
       },
     ],
     contactTitle: "Розкажіть про проєкт",
+    contactEmailLabel: "Або напишіть на пошту:",
     contactForm: {
       labels: { name: "Ім'я", email: "Пошта", message: "Повідомлення" },
       messageHint: "до 1000 символів",
@@ -115,6 +117,7 @@ export const texts: Record<Language, SiteTexts> = {
       },
     ],
     contactTitle: "Tell me about your project",
+    contactEmailLabel: "Or email me at:",
     contactForm: {
       labels: { name: "Name", email: "Email", message: "Message" },
       messageHint: "up to 1000 characters",

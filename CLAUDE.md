@@ -106,6 +106,7 @@
 - `max-w-page` і `py-section` використовуй тільки на сторінках і в секціях сторінки (`src/components/sections/`), не в компонентах системи.
 - Ширини курсу в класах Tailwind: 375 без префікса, 768 `md:`, 1024 `lg:`, 1440 `xl:` (діє від 1280). `sm:` і `2xl:` не використовуй.
 - Кожна секція сторінки: окремий компонент у `src/components/sections/`. Секції не є компонентами системи, історій у Storybook не потребують.
+- Шапка і футер — лише в `src/app/layout.tsx`, сторінки їх не повторюють.
 - Довільні значення в квадратних дужках заборонені (`p-[13px]`, `h-[150px]`, `text-[#...]`).
 - Спершу використовуй готові компоненти; нові замість них не створюй.
 - Кожен інтерактивний елемент має стани default, hover, focus і disabled; поле форми ще й помилку.
@@ -116,7 +117,7 @@
 
 ## Форма заявки
 
-- Форма в секції `#contact`: `src/components/sections/ContactForm.tsx`; перевірка полів і пастка для ботів: `src/lib/contactForm.ts`.
+- Форма на сторінці `/contact`: `src/components/sections/ContactForm.tsx`; перевірка полів і пастка для ботів: `src/lib/contactForm.ts`.
 - Серверна функція (Server Action): `submitContact` у `src/app/actions/contact.ts`. Після перевірки полів і пастки надсилає лист через Resend (`resend.emails.send()`), клієнт `Resend` створюється всередині функції.
 - Лист: від `Портфоліо <onboarding@resend.dev>`, кому `m.pshenychnyi.design@gmail.com`, `replyTo` — пошта відвідувача, тема «Заявка з сайту від [ім'я]», текст простим `text` без HTML.
 - Будь-який збій (немає ключа, виняток, `error` у відповіді Resend) повертає `status: "failure"`: форма лишається з введеним, над нею текст збою. Помилка йде в `console.error` на сервері, без ключа.
@@ -127,6 +128,7 @@
 
 - План сайту: [План сайту-портфоліо чернетка.md](<План сайту-портфоліо чернетка.md>)
 - Опис головної сторінки (секції, id, поведінка на 375, 768, 1024, 1440): [docs/homepage.md](docs/homepage.md)
+- Спільне для всіх сторінок (навігація, футер): [docs/layout.md](docs/layout.md)
 - Storybook локально: `npm run storybook`, http://localhost:6006. На опублікованому сайті: шлях `/storybook`.
 - Токени: [src/foundations/Tokens.mdx](src/foundations/Tokens.mdx) (`Foundations/Tokens`); компоненти: `Components/<Назва>`.
 - Правила роботи зі Storybook: [.claude/skills/storybook/SKILL.md](.claude/skills/storybook/SKILL.md)
