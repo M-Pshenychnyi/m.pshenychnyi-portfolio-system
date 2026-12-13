@@ -25,8 +25,11 @@ export type SiteTexts = {
   aboutCtaText: string;
   servicesTitle: string;
   serviceItems: Service[];
-  contactTitle: string;
-  contactEmailLabel: string;
+  contactLead: string;
+  copyEmail: string;
+  emailCopied: string;
+  emailCopyFailed: string;
+  contactFormTitle: string;
   contactForm: ContactFormTexts;
   footerLinks: string;
 };
@@ -77,8 +80,11 @@ export const texts: Record<Language, SiteTexts> = {
         text: "Проєктую односторінкові сайти для презентації послуг або продуктів. Структурую інформацію так, щоб відвідувач швидко зрозумів цінність пропозиції та виконав цільову дію.",
       },
     ],
-    contactTitle: "Розкажіть про проєкт",
-    contactEmailLabel: "Або напишіть на пошту:",
+    contactLead: "Розкажіть про проєкт або просто напишіть. Відповідаю протягом доби.",
+    copyEmail: "Скопіювати пошту",
+    emailCopied: "Скопійовано",
+    emailCopyFailed: "Не вдалося скопіювати. Виділіть адресу й скопіюйте вручну.",
+    contactFormTitle: "Або напишіть тут",
     contactForm: {
       labels: { name: "Ім'я", email: "Пошта", message: "Повідомлення" },
       messageHint: "до 1000 символів",
@@ -143,8 +149,11 @@ export const texts: Record<Language, SiteTexts> = {
         text: "I design one-page websites that present services or products. I structure the information so that visitors quickly understand the value of the offer and take the target action.",
       },
     ],
-    contactTitle: "Tell me about your project",
-    contactEmailLabel: "Or email me at:",
+    contactLead: "Tell me about your project or just say hello. I reply within 24 hours.",
+    copyEmail: "Copy email",
+    emailCopied: "Copied",
+    emailCopyFailed: "Could not copy. Select the address and copy it manually.",
+    contactFormTitle: "Or write here",
     contactForm: {
       labels: { name: "Name", email: "Email", message: "Message" },
       messageHint: "up to 1000 characters",
