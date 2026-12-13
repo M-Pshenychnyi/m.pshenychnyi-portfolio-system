@@ -83,14 +83,14 @@
 
 ### Navigation
 
-- Меню сайту. Пропси: `items`, `activeHref`, `label`, `menuLabel`, `closeLabel`.
-- Вигляд: рядок від `lg`; нижче кнопка `Button secondary` і панель поверх контенту, закривається Escape.
-- Стани пункту: default, hover, focus, активний (`aria-current="page"`).
+- Меню сайту разом з ім'ям (`Logo`, веде на `/`). Пропси: `items` (без головної), `label`, `menuLabel`, `className`, `listClassName`. Активний пункт визначає сам через `usePathname`.
+- Вигляд: рядок від `lg`; нижче ім'я ліворуч і кнопка-іконка `Button secondary` праворуч (disclosure: назва «Меню», `aria-expanded`, `aria-controls`), панель поверх контенту. Закривається Escape, натисканням пункту, зміною адреси.
+- Стани пункту й імені: default, hover, focus, активний (`aria-current="page"`).
 
 ### Logo
 
-- Логотип-підпис, веде на головну. Пропс: `href`. Тільки на світлому фоні.
-- Стани: default, hover, focus.
+- Логотип-підпис, веде на головну. Пропси: `href`, `aria-current`, `onClick`. Тільки на світлому фоні.
+- Стани: default, hover, focus, активний (`aria-current="page"`, заливка `accent`).
 
 ### LanguageSwitch
 

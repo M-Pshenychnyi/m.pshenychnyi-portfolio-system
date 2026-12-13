@@ -14,7 +14,6 @@ export type SiteTexts = {
   portrait: string;
   navigation: string;
   menu: string;
-  close: string;
   casesTitle: string;
   homeAboutTitle: string;
   homeAboutText: string;
@@ -39,6 +38,7 @@ export type SiteTexts = {
   contactFormTitle: string;
   contactForm: ContactFormTexts;
   footerLinks: string;
+  footerPages: string;
 };
 
 const email = "m.pshenychnyi.design@gmail.com";
@@ -56,7 +56,6 @@ export const texts: Record<Language, SiteTexts> = {
     portrait: "Портрет Михайла",
     navigation: "Головна навігація",
     menu: "Меню",
-    close: "Закрити",
     casesTitle: "Кейси",
     homeAboutTitle: "Коротко про мене",
     homeAboutText:
@@ -121,6 +120,7 @@ export const texts: Record<Language, SiteTexts> = {
       failureEmail: email,
     },
     footerLinks: "Соцмережі",
+    footerPages: "Сторінки сайту",
   },
   en: {
     about: "About me",
@@ -133,7 +133,6 @@ export const texts: Record<Language, SiteTexts> = {
     portrait: "Portrait of Mykhailo",
     navigation: "Main navigation",
     menu: "Menu",
-    close: "Close",
     casesTitle: "Cases",
     homeAboutTitle: "Briefly about me",
     homeAboutText:
@@ -198,5 +197,6 @@ export const texts: Record<Language, SiteTexts> = {
       failureEmail: email,
     },
     footerLinks: "Social links",
+    footerPages: "Site pages",
   },
 };

@@ -2,13 +2,15 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Logo } from "./Logo";
 
 const description = `
-Логотип-підпис у шапці сайту. Натискання веде на головну.
+Логотип-підпис: ім’я власника. Натискання веде на головну. У шапці він є частиною \`Navigation\`, ще стоїть у футері.
 
 ### Параметри
 
 | Параметр | Значення | За замовчуванням |
 |---|---|---|
 | \`href\` | адреса переходу | \`/\` |
+| \`aria-current\` | \`page\`, коли відкрита сторінка, на яку веде логотип: активний стан | немає |
+| \`onClick\` | додаткова дія при натисканні | немає |
 
 ### Варіанти і стани
 
@@ -17,12 +19,13 @@ const description = `
 - **default**: без фону.
 - **hover**: заливка \`surface\`. Наведіть мишу.
 - **focus**: контур \`ink\` з відступом, лише для клавіатури. Натисніть Tab.
+- **активний** (\`aria-current="page"\`): заливка \`accent\`.
 
 ### Токени
 
 - Ширина: \`w-logo-compact\`, від точки \`xl\` \`w-logo\`. Якщо в рядку бракує місця (375 px разом з перемикачем мови), логотип стискається зі збереженням пропорцій.
 - Пропорція: \`aspect-logo\`.
-- Заливка при hover: \`surface\`.
+- Заливка при hover: \`surface\`; активний стан: \`accent\`.
 - Радіус контуру: \`rounded-control\`.
 - Колір контуру: \`ink\`. Сам підпис є картинкою з \`src/assets\`.
 
@@ -32,7 +35,7 @@ const description = `
 
 ### Коли використовувати
 
-Один раз у шапці.
+У шапці (всередині \`Navigation\`) і у футері.
 
 ### Коли не використовувати
 
@@ -52,8 +55,14 @@ const meta = {
   component: Logo,
   tags: ["autodocs"],
   parameters: { docs: { description: { component: description } } },
-  argTypes: { href: { control: "text" } },
-  args: { href: "/" },
+  argTypes: {
+    href: { control: "text" },
+    "aria-current": {
+      control: { type: "select", labels: { page: "активний", "": "ні" } },
+      options: ["page", ""],
+    },
+  },
+  args: { href: "/", "aria-current": undefined },
   decorators: [
     (Story) => (
       <div className="flex bg-canvas p-8">
