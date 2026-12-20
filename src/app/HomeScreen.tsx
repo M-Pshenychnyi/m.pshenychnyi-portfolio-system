@@ -5,15 +5,17 @@ import { Cases } from "@/components/sections/Cases";
 import { Contact } from "@/components/sections/Contact";
 import { Hero } from "@/components/sections/Hero";
 import { Services } from "@/components/sections/Services";
+import { localizeWork } from "@/lib/localizeWork";
+import type { WorkSummary } from "@/lib/work";
 import { useLanguage } from "./LanguageProvider";
 
-export function HomeScreen() {
-  const { text } = useLanguage();
+export function HomeScreen({ work }: { work: WorkSummary[] }) {
+  const { text, language } = useLanguage();
 
   return (
     <>
       <Hero lead={text.lead} writeMe={text.writeMe} viewCases={text.viewCases} portraitAlt={text.portrait} />
-      <Cases title={text.casesTitle} />
+      <Cases title={text.casesTitle} items={work.map((item) => localizeWork(item, language))} allLabel={text.allWork} emptyText={text.workEmpty} />
       <About title={text.homeAboutTitle} text={text.homeAboutText} linkLabel={text.homeAboutLink} />
       <Services title={text.servicesTitle} items={text.serviceItems} />
       <Contact

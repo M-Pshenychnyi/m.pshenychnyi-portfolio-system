@@ -4,8 +4,9 @@ import { Footer } from "@/components/sections/Footer";
 import { Nav } from "@/components/sections/Nav";
 import { useLanguage } from "./LanguageProvider";
 
-// «Про мене» і «Контакти» — окремі сторінки, «Послуги» — якір головної (з / — щоб працювати з будь-якої сторінки).
+// «Роботи», «Про мене» і «Контакти» — окремі сторінки, «Послуги» — якір головної (з / — щоб працювати з будь-якої сторінки).
 const menu = [
+  { id: "work", href: "/work" },
   { id: "about", href: "/about" },
   { id: "services", href: "/#services" },
   { id: "contact", href: "/contact" },

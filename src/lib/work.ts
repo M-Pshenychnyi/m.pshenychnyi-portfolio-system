@@ -1,0 +1,138 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import type { StaticImageData } from "next/image";
+import { createReader } from "@keystatic/core/reader";
+import { imageSize } from "image-size";
+import keystaticConfig from "../../keystatic.config";
+
+const reader = createReader(process.cwd(), keystaticConfig);
+
+const IMAGES_ROOT = path.join(process.cwd(), "public", "images", "work");
+
+export type WorkTexts = { title: string; role: string; tags: string[]; summary: string; coverAlt: string };
+
+/** Поля основні (українські) плюс `en`: англійські, де порожні, там українські. */
+export type WorkSummary = WorkTexts & {
+  slug: string;
+  year: number | null;
+  cover: StaticImageData | null;
+  href: string;
+  en: WorkTexts;
+};
+
+/** Простий вузол тексту кейсу (з дерева Markdoc): тип, атрибути, діти. */
+export type ContentNode = {
+  type: string;
+  attributes: Record<string, unknown>;
+  children: ContentNode[];
+};
+
+export type WorkCase = WorkSummary & {
+  /** Дерево тексту кейсу: порядок абзаців і картинок такий самий, як в адмінці. */
+  content: ContentNode;
+  /** Англійський текст кейсу; null, якщо не заповнений (тоді показується український). */
+  contentEn: ContentNode | null;
+  /** Справжні розміри картинок із тексту, ключ: адреса з тексту (як у файлі кейсу). */
+  images: Record<string, { width: number; height: number }>;
+  ogImage: string | null;
+};
+
+// Розміри беремо з самого файлу в public/images/work. Інші шляхи й битий файл дають null.
+async function readImageSize(publicUrl: string): Promise<{ width: number; height: number } | null> {
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(publicUrl);
+  } catch {
+    return null;
+  }
+  if (!decoded.startsWith("/images/work/")) return null;
+  const file = path.join(process.cwd(), "public", decoded);
+  if (!file.startsWith(IMAGES_ROOT + path.sep)) return null;
+  try {
+    const { width, height } = imageSize(await readFile(file));
+    return width && height ? { width, height } : null;
+  } catch {
+    return null;
+  }
+}
+
+async function toCover(url: string | null): Promise<StaticImageData | null> {
+  if (!url) return null;
+  const size = await readImageSize(url);
+  return size ? { src: url, ...size } : null;
+}
+
+type Entry = Awaited<ReturnType<typeof reader.collections.work.all>>[number];
+
+function cleanTags(tags: readonly string[]): string[] {
+  return tags.map((tag) => tag.trim()).filter(Boolean);
+}
+
+async function toSummary({ slug, entry }: Entry): Promise<WorkSummary> {
+  const uk: WorkTexts = {
+    title: entry.title.trim(),
+    role: entry.role,
+    tags: cleanTags(entry.tags),
+    summary: entry.summary,
+    coverAlt: entry.coverAlt,
+  };
+  const enTags = cleanTags(entry.tagsEn);
+  return {
+    ...uk,
+    slug,
+    year: entry.year,
+    cover: await toCover(entry.cover),
+    href: `/work/${slug}`,
+    en: {
+      title: entry.titleEn.trim() || uk.title,
+      role: entry.roleEn || uk.role,
+      tags: enTags.length > 0 ? enTags : uk.tags,
+      summary: entry.summaryEn || uk.summary,
+      coverAlt: entry.coverAltEn || uk.coverAlt,
+    },
+  };
+}
+
+type MarkdocLike = { type: string; attributes: Record<string, unknown>; children: MarkdocLike[] };
+
+function toContentNode(node: MarkdocLike): ContentNode {
+  return { type: node.type, attributes: { ...node.attributes }, children: node.children.map(toContentNode) };
+}
+
+/** Лише опубліковані кейси (draft: false), за зростанням поля order. Чернетки сюди не потрапляють. */
+export async function getPublishedWork(): Promise<WorkSummary[]> {
+  "use cache"; // Файли читаються під час збірки, а не на кожен запит (Cache Components).
+  const all = await reader.collections.work.all();
+  const published = all
+    .filter(({ entry }) => !entry.draft)
+    .sort((a, b) => a.entry.order - b.entry.order || a.slug.localeCompare(b.slug));
+  return Promise.all(published.map(toSummary));
+}
+
+/** Один опублікований кейс. Чернетка й неіснуюча адреса дають null. */
+export async function getPublishedCase(slug: string): Promise<WorkCase | null> {
+  "use cache";
+  const found = await reader.collections.work.read(slug);
+  if (!found || found.draft) return null;
+
+  const content = toContentNode((await found.content()).node);
+  const enNode = toContentNode((await found.contentEn()).node);
+  const contentEn = enNode.children.length > 0 ? enNode : null;
+  const images: WorkCase["images"] = {};
+  const stack = contentEn ? [content, contentEn] : [content];
+  for (let item = stack.pop(); item; item = stack.pop()) {
+    stack.push(...item.children);
+    const src = item.type === "image" ? item.attributes.src : undefined;
+    if (typeof src !== "string" || src in images) continue;
+    const size = await readImageSize(src);
+    if (size) images[src] = size;
+  }
+
+  return {
+    ...(await toSummary({ slug, entry: found } as Entry)),
+    content,
+    contentEn,
+    images,
+    ogImage: found.ogImage,
+  };
+}

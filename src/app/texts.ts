@@ -4,6 +4,11 @@ import { type ContactFormTexts } from "@/components/sections/ContactForm";
 type Service = { title: string; text: string };
 
 export type SiteTexts = {
+  work: string;
+  workTitle: string;
+  allWork: string;
+  otherWorkTitle: string;
+  workEmpty: string;
   about: string;
   services: string;
   contact: string;
@@ -46,6 +51,11 @@ const email = "m.pshenychnyi.design@gmail.com";
 // Українські тексти: з docs/homepage.md і від власника. Англійські: переклад українських.
 export const texts: Record<Language, SiteTexts> = {
   uk: {
+    work: "Кейси",
+    workTitle: "Кейси",
+    allWork: "Усі кейси",
+    otherWorkTitle: "Інші роботи",
+    workEmpty: "Опублікованих робіт поки немає.",
     about: "Про мене",
     services: "Послуги",
     contact: "Контакти",
@@ -123,6 +133,11 @@ export const texts: Record<Language, SiteTexts> = {
     footerPages: "Сторінки сайту",
   },
   en: {
+    work: "Cases",
+    workTitle: "Cases",
+    allWork: "All cases",
+    otherWorkTitle: "Other work",
+    workEmpty: "There is no published work yet.",
     about: "About me",
     services: "Services",
     contact: "Contacts",

@@ -13,7 +13,7 @@ type Props = {
 
 export function Nav({ items, label, menuLabel, write, language, onLanguageChange }: Props) {
   return (
-    <header id="nav" className="relative flex flex-wrap items-center gap-4 py-4 xl:gap-8">
+    <header id="nav" className="relative flex flex-wrap items-center gap-4 py-4">
       {/* До lg: перший рядок (ім'я ліворуч, кнопка меню праворуч). Від lg `contents`: ім'я й список стають частиною шапки. */}
       <Navigation
         items={items}

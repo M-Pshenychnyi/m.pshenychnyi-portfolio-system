@@ -5,7 +5,7 @@ export default config({
   collections: {
     work: collection({
       label: "Work",
-      path: "src/content/work/*",
+      path: "src/content/work/*/",
       slugField: "slug",
       entryLayout: "content",
       format: { contentField: "content" },
@@ -72,6 +72,38 @@ export default config({
             },
           },
         }),
+        titleEn: fields.text({
+          label: "Title (English)",
+          description: "English version of the title. If empty, the Ukrainian one is shown.",
+        }),
+        roleEn: fields.text({
+          label: "Role (English)",
+          description: "English version of the role. If empty, the Ukrainian one is shown.",
+        }),
+        tagsEn: fields.array(fields.text({ label: "Tag" }), {
+          label: "Tags (English)",
+          description: "English tags. If empty, the Ukrainian ones are shown.",
+          itemLabel: (props) => props.value,
+        }),
+        summaryEn: fields.text({
+          label: "Short description (English)",
+          description: "English version of the card text. If empty, the Ukrainian one is shown.",
+          multiline: true,
+        }),
+        coverAltEn: fields.text({
+          label: "Cover description (English)",
+          description: "English alt text for the cover. If empty, the Ukrainian one is used.",
+        }),
+        contentEn: fields.markdoc({
+          label: "Case text (English)",
+          description: "English version of the case text. If empty, the Ukrainian text is shown.",
+          options: {
+            image: {
+              directory: "public/images/work",
+              publicPath: "/images/work/",
+            },
+          },
+        }),
         draft: fields.checkbox({
           label: "Draft",
           description: "Turn on to hide this case from the site until it is ready.",
@@ -87,3 +119,4 @@ export default config({
     }),
   },
 });
+

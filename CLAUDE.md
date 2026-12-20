@@ -77,7 +77,7 @@
 
 ### WorkCard
 
-- Картка роботи, клікабельна вся. Пропси: `href`, `title`, `description`, `cover` (імпорт із `src/assets`), `coverAlt`.
+- Картка роботи, клікабельна вся. Пропси: `href`, `title`, `description`, `cover` (імпорт із `src/assets` або `{ src, width, height }` зі справжніми розмірами), `coverAlt`, `role`, `year`, `tags`.
 - Стани: default, hover (межа `ink`, назва підкреслена), focus.
 - Усередину не клади кнопки чи посилання; ширину задає сітка сторінки.
 
@@ -85,12 +85,12 @@
 
 - Меню сайту разом з ім'ям (`Logo`, веде на `/`). Пропси: `items` (без головної), `label`, `menuLabel`, `className`, `listClassName`. Активний пункт визначає сам через `usePathname`.
 - Вигляд: рядок від `lg`; нижче ім'я ліворуч і кнопка-іконка `Button secondary` праворуч (disclosure: назва «Меню», `aria-expanded`, `aria-controls`), панель поверх контенту. Закривається Escape, натисканням пункту, зміною адреси.
-- Стани пункту й імені: default, hover, focus, активний (`aria-current="page"`).
+- Стани пункту: default, hover, focus, активний (`aria-current="page"`, заливка `accent`). Ім'я: default, hover, focus; на `/` лише `aria-current="page"`, без заливки.
 
 ### Logo
 
 - Логотип-підпис, веде на головну. Пропси: `href`, `aria-current`, `onClick`. Тільки на світлому фоні.
-- Стани: default, hover, focus, активний (`aria-current="page"`, заливка `accent`).
+- Стани: default, hover, focus, активний (`aria-current="page"`, вигляд як у default, без заливки).
 
 ### LanguageSwitch
 
@@ -133,6 +133,8 @@
 - Два кореневі layout через route groups, адреси сторінок не змінюються: `src/app/(site)/layout.tsx` (сайт: шапка, футер, фон) і `src/app/(keystatic)/layout.tsx` (адмінка на весь екран; `await connection()` загорнуто в `<Suspense>`, інакше збірка падає на `/keystatic`).
 - Сторінка адмінки: `makePage(config)` викликається лише в клієнтському файлі `keystatic.tsx` (`"use client"`), `page.tsx` його реекспортує; інакше адмінка порожня.
 - Нові сторінки сайту додавай у `src/app/(site)/`.
+- На сайті лише кейси з `draft: false`, за зростанням `order`: `src/lib/work.ts` (`getPublishedWork`, `getPublishedCase`). Чернетка не потрапляє в список, у `generateStaticParams` і дає 404 за прямою адресою. Розміри картинок кейсу беруться з файлу в `public/images/work`.
+- Дані читаються з `"use cache"`: dev-сервер після правки в адмінці показує зміни не одразу (кеш скидається при зміні коду або перезапуску), а на продакшні кейси оновлюються з новим деплоєм.
 
 ## Посилання
 
@@ -140,6 +142,7 @@
 - Опис головної сторінки (секції, id, поведінка на 375, 768, 1024, 1440): [docs/homepage.md](docs/homepage.md)
 - Опис сторінки «Про мене» (`/about`): [docs/about.md](docs/about.md)
 - Опис сторінки «Контакти» (`/contact`): [docs/contact.md](docs/contact.md)
+- Опис сторінок «Роботи» (`/work`) і кейсу (`/work/[slug]`): [docs/work.md](docs/work.md)
 - Спільне для всіх сторінок (навігація, футер): [docs/layout.md](docs/layout.md)
 - Storybook локально: `npm run storybook`, http://localhost:6006. На опублікованому сайті: шлях `/storybook`.
 - Токени: [src/foundations/Tokens.mdx](src/foundations/Tokens.mdx) (`Foundations/Tokens`); компоненти: `Components/<Назва>`.

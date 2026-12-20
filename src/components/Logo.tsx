@@ -9,7 +9,7 @@ const base =
 export type LogoProps = {
   /** Адреса переходу. */
   href?: string;
-  /** `page`, коли логотип веде на поточну сторінку: вмикає активний стан. */
+  /** `page`, коли логотип веде на поточну сторінку. Для програм читання з екрана; вигляд не змінюється. */
   "aria-current"?: "page";
   /** Викликається при натисканні. */
   onClick?: ComponentProps<typeof Link>["onClick"];
@@ -22,7 +22,7 @@ export function Logo({ href = "/", "aria-current": current, onClick }: LogoProps
       href={href}
       aria-current={current}
       onClick={onClick}
-      className={`${base} ${current ? "bg-accent" : "hover:bg-surface"}`}
+      className={`${base} hover:bg-surface`}
     >
       <Image
         src={signature}

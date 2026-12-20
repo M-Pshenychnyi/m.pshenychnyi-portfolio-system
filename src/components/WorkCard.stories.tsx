@@ -3,7 +3,7 @@ import cover from "@/assets/work-cover-example.png";
 import { WorkCard } from "./WorkCard";
 
 const description = `
-Картка роботи в списку кейсів: обкладинка, назва, короткий опис. Веде на сторінку роботи.
+Картка роботи в списку кейсів: обкладинка, назва, роль і рік, теги, короткий опис. Веде на сторінку роботи.
 
 ### Параметри
 
@@ -12,8 +12,11 @@ const description = `
 | \`href\` | адреса сторінки роботи | немає, обов’язково передати |
 | \`title\` | назва роботи | немає, обов’язково передати |
 | \`description\` | одне-два речення | немає, обов’язково передати |
-| \`cover\` | імпортована картинка | немає, обов’язково передати |
+| \`cover\` | імпортована картинка або об’єкт \`{ src, width, height }\` зі справжніми розмірами файлу | немає: показується порожня заливка \`accent\` |
 | \`coverAlt\` | опис обкладинки | порожній (картинка декоративна) |
+| \`role\` | роль у проєкті | не показується |
+| \`year\` | рік проєкту | не показується |
+| \`tags\` | масив коротких міток | не показуються |
 
 ### Варіанти і стани
 
@@ -28,8 +31,9 @@ const description = `
 - Кольори: \`surface\`, \`line\`, \`ink\`, \`ink-muted\`.
 - Радіус: \`rounded-card\`.
 - Пропорція обкладинки: \`aspect-cover\`. Картинка іншої пропорції обрізається по краях.
-- Текст: \`font-body\`; \`text-body\` (назва), \`text-caption\` (опис).
-- Відступи: крок 6 навколо тексту, 2 між назвою й описом.
+- Текст: \`font-body\`; \`text-body\` (назва), \`text-caption\` (роль і рік, теги, опис).
+- Теги: \`rounded-control\`, межа \`line\`, текст \`ink-muted\`.
+- Відступи: крок 6 навколо тексту, 2 між рядками тексту, 3 всередині тега.
 
 ### Контраст
 
@@ -56,6 +60,9 @@ import cover from "@/assets/work-cover-example.png";
   title="Сайт для салону краси"
   description="Онлайн-запис за три кроки."
   cover={cover}
+  role="Product designer"
+  year={2026}
+  tags={["Mobile", "E-commerce"]}
 />
 \`\`\`
 `;
@@ -65,7 +72,7 @@ const meta = {
   component: WorkCard,
   tags: ["autodocs"],
   parameters: {
-    controls: { include: ["title", "description", "coverAlt", "href"] },
+    controls: { include: ["title", "description", "coverAlt", "href", "role", "year", "tags"] },
     docs: { description: { component: description } },
   },
   argTypes: {
@@ -73,6 +80,9 @@ const meta = {
     description: { control: "text" },
     coverAlt: { control: "text" },
     href: { control: "text" },
+    role: { control: "text" },
+    year: { control: "number" },
+    tags: { control: "object" },
   },
   args: {
     href: "#",
@@ -80,10 +90,13 @@ const meta = {
     description: "Приклад картки: онлайн-запис за три кроки.",
     cover,
     coverAlt: "",
+    role: "Product designer",
+    year: 2026,
+    tags: ["Mobile", "E-commerce"],
   },
   decorators: [
     (Story) => (
-      <div className="grid gap-4 bg-canvas p-8 sm:grid-cols-2">
+      <div className="grid gap-4 bg-canvas p-8 lg:grid-cols-2">
         <Story />
       </div>
     ),

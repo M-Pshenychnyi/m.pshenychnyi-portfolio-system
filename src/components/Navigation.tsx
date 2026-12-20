@@ -7,13 +7,13 @@ import { Button } from "./Button";
 import { Logo } from "./Logo";
 
 const item =
-  "block rounded-control border border-ink px-6 py-3 text-center font-body text-body text-ink transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+  "block rounded-control border border-ink px-6 py-3 text-center lg:w-nav-item lg:px-3 font-body text-body text-ink transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
 const nav = "relative flex w-full flex-wrap items-center justify-between gap-4";
 
 // На вузькому екрані список лежить поверх контенту, на широкому стоїть у рядок.
 const list =
-  "absolute left-0 right-0 top-full z-10 mt-2 flex-col gap-2 rounded-card border border-ink bg-surface p-4 lg:static lg:mt-0 lg:flex lg:flex-row lg:flex-wrap lg:justify-center lg:gap-4 xl:gap-8 lg:border-0 lg:bg-transparent lg:p-0";
+  "absolute left-0 right-0 top-full z-10 mt-2 flex-col gap-2 rounded-card border border-ink bg-surface p-4 lg:static lg:mt-0 lg:flex lg:flex-row lg:flex-wrap lg:justify-center lg:gap-4 lg:border-0 lg:bg-transparent lg:p-0";
 
 // Іконка перемикається за aria-expanded кнопки (клас group стоїть на ній).
 function MenuIcon() {
@@ -104,7 +104,8 @@ export function Navigation({
       </div>
       <ul id={listId} className={[list, open ? "flex" : "hidden", listClassName].filter(Boolean).join(" ")}>
         {items.map(({ label: text, href }) => {
-          const active = href === pathname;
+          // Сторінка роботи (/work/назва) лишає активним пункт «Роботи».
+          const active = href === pathname || (href !== "/" && !href.includes("#") && pathname.startsWith(`${href}/`));
           // Якір на тій самій сторінці (#id, а на головній і /#id): звичайне <a>, бо next/link не прокручує,
           // коли в адресі вже той самий якір.
           const samePageAnchor = href.startsWith("#") || (href.startsWith("/#") && pathname === "/");
@@ -113,7 +114,7 @@ export function Navigation({
             <li key={href}>
               <ItemLink
                 href={href}
-                aria-current={active ? "page" : undefined}
+                aria-current={href === pathname ? "page" : active ? "true" : undefined}
                 className={`${item} ${active ? "bg-accent" : "hover:bg-surface"}`}
                 onClick={() => setOpen(false)}
               >
