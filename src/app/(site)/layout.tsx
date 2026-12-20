@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { fontVariables } from "./fonts";
-import { LanguageProvider } from "./LanguageProvider";
-import { SiteFooter, SiteNav } from "./SiteChrome";
-import "./globals.css";
+import { fontVariables } from "../fonts";
+import { LanguageProvider } from "../LanguageProvider";
+import { SiteFooter, SiteNav } from "../SiteChrome";
+import "../globals.css";
 
 export const metadata: Metadata = {
   title: "M. Pshenychnyi — UI/UX Designer",

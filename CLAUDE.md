@@ -7,7 +7,7 @@
 - Сайт-портфоліо M. Pshenychnyi (UI/UX Designer), мови UA / EN.
 - Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4.
 - Storybook 10 (`@storybook/nextjs-vite`, аддони `docs` і `a11y`).
-- Код: `src/app` (сторінки й стилі), `src/components`, `src/assets` (картинки), `src/foundations` (сторінка токенів).
+- Код: `src/app` (сторінки сайту в `src/app/(site)`, адмінка в `src/app/(keystatic)`, стилі), `src/components`, `src/assets` (картинки), `src/foundations` (сторінка токенів).
 - Команди: `npm run dev`, `npm run lint`, `npm run storybook`, `npm run build` (спершу Storybook, потім сайт).
 
 ## Робота з Git
@@ -106,7 +106,7 @@
 - `max-w-page` і `py-section` використовуй тільки на сторінках і в секціях сторінки (`src/components/sections/`), не в компонентах системи.
 - Ширини курсу в класах Tailwind: 375 без префікса, 768 `md:`, 1024 `lg:`, 1440 `xl:` (діє від 1280). `sm:` і `2xl:` не використовуй.
 - Кожна секція сторінки: окремий компонент у `src/components/sections/`. Секції не є компонентами системи, історій у Storybook не потребують.
-- Шапка і футер — лише в `src/app/layout.tsx`, сторінки їх не повторюють.
+- Шапка і футер — лише в `src/app/(site)/layout.tsx`, сторінки їх не повторюють.
 - Довільні значення в квадратних дужках заборонені (`p-[13px]`, `h-[150px]`, `text-[#...]`).
 - Спершу використовуй готові компоненти; нові замість них не створюй.
 - Кожен інтерактивний елемент має стани default, hover, focus і disabled; поле форми ще й помилку.
@@ -123,6 +123,15 @@
 - Будь-який збій (немає ключа, виняток, `error` у відповіді Resend) повертає `status: "failure"`: форма лишається з введеним, над нею текст збою. Помилка йде в `console.error` на сервері, без ключа.
 - Ключ API: змінна `RESEND_API_KEY` у `.env.local` (локально) і в Environment Variables проєкту на Vercel. Ключ у код не пишемо.
 - Файли `.env*` не відкриваємо й не читаємо; вони в `.gitignore` і не відстежуються Git.
+
+## CMS Keystatic
+
+- Режим поки локальний (`storage: local`), підключення до GitHub буде пізніше. Адмінка: `npm run dev`, адреса `/keystatic`.
+- Конфіг: `keystatic.config.tsx` у корені. Колекція `work` (кейси): title, slug (вводиться вручну, лише `a-z`, цифри й дефіс), role, year, order (обов'язкове, без повторів), tags, summary, cover, coverAlt, content (Markdoc), draft, ogImage.
+- Кейси лежать у `src/content/work/<slug>/index.mdoc`.
+- Картинки кейсів: `public/images/work/<slug>/`; теку зі slug Keystatic додає сам, `{slug}` у шляху не пишемо.
+- Два кореневі layout через route groups, адреси сторінок не змінюються: `src/app/(site)/layout.tsx` (сайт: шапка, футер, фон) і `src/app/(keystatic)/layout.tsx` (адмінка на весь екран; `await connection()` загорнуто в `<Suspense>`, інакше збірка падає на `/keystatic`).
+- Нові сторінки сайту додавай у `src/app/(site)/`.
 
 ## Посилання
 

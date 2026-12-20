@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ContactScreen } from "../ContactScreen";
+import { ContactScreen } from "../../ContactScreen";
 
 export const metadata: Metadata = { title: "Контакти — M. Pshenychnyi" };
 

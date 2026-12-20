@@ -1,0 +1,89 @@
+import { collection, config, fields } from "@keystatic/core";
+
+export default config({
+  storage: { kind: "local" },
+  collections: {
+    work: collection({
+      label: "Work",
+      path: "src/content/work/*",
+      slugField: "slug",
+      entryLayout: "content",
+      format: { contentField: "content" },
+      columns: ["order", "draft"],
+      schema: {
+        title: fields.text({
+          label: "Title",
+          description: "Case name, as visitors will see it. Example: Barbershop website redesign.",
+          validation: { isRequired: true },
+        }),
+        slug: fields.text({
+          label: "Address (slug)",
+          description:
+            "Last part of the page address, e.g. barbershop-redesign. Only lowercase English letters, digits and hyphens. Cannot be changed later without breaking links.",
+          validation: {
+            isRequired: true,
+            pattern: {
+              regex: /^[a-z0-9]+(-[a-z0-9]+)*$/,
+              message: "Use only lowercase English letters, digits and hyphens, e.g. barbershop-redesign.",
+            },
+          },
+        }),
+        role: fields.text({
+          label: "Role",
+          description: "What you did in this project. Example: Product designer.",
+        }),
+        year: fields.integer({
+          label: "Year",
+          description: "Year the project was finished. Example: 2026.",
+        }),
+        order: fields.integer({
+          label: "Order",
+          description: "Position on the site: 1 is shown first. Each case needs its own number, no repeats.",
+          validation: { isRequired: true },
+        }),
+        tags: fields.array(fields.text({ label: "Tag" }), {
+          label: "Tags",
+          description: "Short labels such as Mobile or E-commerce. One tag per item.",
+          itemLabel: (props) => props.value,
+        }),
+        summary: fields.text({
+          label: "Short description",
+          description: "One sentence shown on the case card. Example: Full redesign of the website.",
+          multiline: true,
+        }),
+        cover: fields.image({
+          label: "Cover",
+          description: "Main picture of the case, shown on the card.",
+          directory: "public/images/work",
+          publicPath: "/images/work/",
+        }),
+        coverAlt: fields.text({
+          label: "Cover description (alt)",
+          description:
+            "Describe the cover for people who cannot see it. Example: Laptop screen showing the website.",
+        }),
+        content: fields.markdoc({
+          label: "Case text",
+          description: "Task, process, solution and result. You can mix text and pictures.",
+          options: {
+            image: {
+              directory: "public/images/work",
+              publicPath: "/images/work/",
+            },
+          },
+        }),
+        draft: fields.checkbox({
+          label: "Draft",
+          description: "Turn on to hide this case from the site until it is ready.",
+          defaultValue: false,
+        }),
+        ogImage: fields.image({
+          label: "Sharing image (OG)",
+          description: "Picture shown when the link is shared in messengers and social networks.",
+          directory: "public/images/work",
+          publicPath: "/images/work/",
+        }),
+      },
+    }),
+  },
+});
