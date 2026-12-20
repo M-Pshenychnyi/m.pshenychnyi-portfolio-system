@@ -2,18 +2,12 @@ import type { Metadata } from "next";
 import { fontVariables } from "../fonts";
 import { LanguageProvider } from "../LanguageProvider";
 import { SiteFooter, SiteNav } from "../SiteChrome";
+import { SITE_TITLE, SITE_URL, pageMetadata } from "@/lib/seo";
 import "../globals.css";
 
-// Адреса сайту потрібна, щоб картинка для соцмереж (ogImage кейсу) мала повну адресу. На Vercel береться адреса проєкту.
-const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "http://localhost:3000";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: "M. Pshenychnyi — UI/UX Designer",
-  description:
-    "UI/UX Designer. Роблю сайти для локального бізнесу, після яких відвідувач записується, дзвонить або приходить.",
+  metadataBase: new URL(SITE_URL),
+  ...pageMetadata({ title: SITE_TITLE }),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

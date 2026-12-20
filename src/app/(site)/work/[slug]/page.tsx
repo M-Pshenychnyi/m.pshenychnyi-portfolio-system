@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseBody } from "@/components/sections/CaseBody";
+import { pageMetadata } from "@/lib/seo";
 import { getPublishedCase, getPublishedWork } from "@/lib/work";
 import { CaseScreen } from "../../../CaseScreen";
 
@@ -20,11 +21,11 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const work = await getPublishedCase(slug);
   if (!work) return {};
 
-  return {
+  return pageMetadata({
     title: `${work.title} — M. Pshenychnyi`,
     description: work.summary || undefined,
-    openGraph: work.ogImage ? { images: [work.ogImage] } : undefined,
-  };
+    image: work.ogImage,
+  });
 }
 
 export default async function WorkCasePage({ params }: PageProps<"/work/[slug]">) {
