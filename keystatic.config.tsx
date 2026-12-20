@@ -9,7 +9,7 @@ const useGithub =
 
 export default config({
   storage: useGithub
-    ? { kind: "github", repo: "m-pshenychnyi/portfolio" }
+    ? { kind: "github", repo: "M-Pshenychnyi/m.pshenychnyi-portfolio-system" }
     : { kind: "local" },
   collections: {
     work: collection({
