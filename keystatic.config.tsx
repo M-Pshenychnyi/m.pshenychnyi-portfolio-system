@@ -1,7 +1,16 @@
 import { collection, config, fields } from "@keystatic/core";
 
+// GitHub-режим: на живому сайті (production-збірка) або локально, коли
+// dev запущено зі змінною NEXT_PUBLIC_KEYSTATIC_GITHUB=1 (потрібно один раз,
+// щоб створити GitHub App з екрана налаштування Keystatic). Інакше локальний режим.
+const useGithub =
+  process.env.NODE_ENV === "production" ||
+  process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB === "1";
+
 export default config({
-  storage: { kind: "local" },
+  storage: useGithub
+    ? { kind: "github", repo: "m-pshenychnyi/portfolio" }
+    : { kind: "local" },
   collections: {
     work: collection({
       label: "Work",
