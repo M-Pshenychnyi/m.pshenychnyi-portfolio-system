@@ -131,6 +131,7 @@
 - Кейси лежать у `src/content/work/<slug>/index.mdoc`.
 - Картинки кейсів: `public/images/work/<slug>/`; теку зі slug Keystatic додає сам, `{slug}` у шляху не пишемо.
 - Два кореневі layout через route groups, адреси сторінок не змінюються: `src/app/(site)/layout.tsx` (сайт: шапка, футер, фон) і `src/app/(keystatic)/layout.tsx` (адмінка на весь екран; `await connection()` загорнуто в `<Suspense>`, інакше збірка падає на `/keystatic`).
+- Сторінка адмінки: `makePage(config)` викликається лише в клієнтському файлі `keystatic.tsx` (`"use client"`), `page.tsx` його реекспортує; інакше адмінка порожня.
 - Нові сторінки сайту додавай у `src/app/(site)/`.
 
 ## Посилання

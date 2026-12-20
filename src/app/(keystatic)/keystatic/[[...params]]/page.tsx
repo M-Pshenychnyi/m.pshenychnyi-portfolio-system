@@ -1,4 +1,3 @@
-import { makePage } from "@keystatic/next/ui/app";
-import config from "../../../../../keystatic.config";
+import Keystatic from "./keystatic";
 
-export default makePage(config);
+export default Keystatic;
