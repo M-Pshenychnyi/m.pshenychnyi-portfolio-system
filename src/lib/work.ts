@@ -2,8 +2,10 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { StaticImageData } from "next/image";
 import { createReader } from "@keystatic/core/reader";
+import { createGitHubReader } from "@keystatic/core/reader/github";
 import { imageSize } from "image-size";
 import keystaticConfig from "../../keystatic.config";
+import { getPreviewAccess, githubRepo, type PreviewAccess } from "./preview";
 
 const reader = createReader(process.cwd(), keystaticConfig);
 
@@ -99,21 +101,53 @@ function toContentNode(node: MarkdocLike): ContentNode {
   return { type: node.type, attributes: { ...node.attributes }, children: node.children.map(toContentNode) };
 }
 
+type WorkReader = Pick<typeof reader, "collections">;
+
+async function listWork(source: WorkReader, includeDrafts: boolean): Promise<WorkSummary[]> {
+  const all = await source.collections.work.all();
+  const items = all
+    .filter(({ entry }) => includeDrafts || !entry.draft)
+    .sort((a, b) => a.entry.order - b.entry.order || a.slug.localeCompare(b.slug));
+  return Promise.all(items.map(toSummary));
+}
+
 /** Лише опубліковані кейси (draft: false), за зростанням поля order. Чернетки сюди не потрапляють. */
 export async function getPublishedWork(): Promise<WorkSummary[]> {
   "use cache"; // Файли читаються під час збірки, а не на кожен запит (Cache Components).
-  const all = await reader.collections.work.all();
-  const published = all
-    .filter(({ entry }) => !entry.draft)
-    .sort((a, b) => a.entry.order - b.entry.order || a.slug.localeCompare(b.slug));
-  return Promise.all(published.map(toSummary));
+  return listWork(reader, false);
 }
 
 /** Один опублікований кейс. Чернетка й неіснуюча адреса дають null. */
 export async function getPublishedCase(slug: string): Promise<WorkCase | null> {
   "use cache";
-  const found = await reader.collections.work.read(slug);
-  if (!found || found.draft) return null;
+  return readCase(reader, slug, false);
+}
+
+/**
+ * Звідки читати в режимі превʼю. На продакшні це GitHub з токеном редактора: зміни видно ще до деплою.
+ * Локально це ті самі файли, що й завжди.
+ */
+function previewReader(access: PreviewAccess): WorkReader {
+  const repo = githubRepo();
+  if (!repo || !access.token) return reader;
+  return createGitHubReader(keystaticConfig, { repo, token: access.token });
+}
+
+/** Кейси для поточного запиту: у превʼю з чернетками й свіжі, для відвідувача лише опубліковані. */
+export async function getWorkForRequest(): Promise<WorkSummary[]> {
+  const access = await getPreviewAccess();
+  return access ? listWork(previewReader(access), true) : getPublishedWork();
+}
+
+/** Кейс для поточного запиту: у превʼю можна відкрити й чернетку. */
+export async function getCaseForRequest(slug: string): Promise<WorkCase | null> {
+  const access = await getPreviewAccess();
+  return access ? readCase(previewReader(access), slug, true) : getPublishedCase(slug);
+}
+
+async function readCase(source: WorkReader, slug: string, includeDrafts: boolean): Promise<WorkCase | null> {
+  const found = await source.collections.work.read(slug);
+  if (!found || (found.draft && !includeDrafts)) return null;
 
   const content = toContentNode((await found.content()).node);
   const enNode = toContentNode((await found.contentEn()).node);

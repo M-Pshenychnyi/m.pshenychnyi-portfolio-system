@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseBody } from "@/components/sections/CaseBody";
 import { pageMetadata } from "@/lib/seo";
-import { getPublishedCase, getPublishedWork } from "@/lib/work";
+import { getCaseForRequest, getPublishedWork, getWorkForRequest } from "@/lib/work";
 import { CaseScreen } from "../../../CaseScreen";
 
 // Адреси опублікованих кейсів готуються під час збірки. Адреса чернетки чи вигадана має віддати справжній
@@ -18,7 +18,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const work = await getPublishedCase(slug);
+  const work = await getCaseForRequest(slug);
   if (!work) return {};
 
   return pageMetadata({
@@ -30,10 +30,10 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
 
 export default async function WorkCasePage({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
-  const work = await getPublishedCase(slug);
+  const work = await getCaseForRequest(slug);
   if (!work) notFound();
 
-  const others = (await getPublishedWork()).filter((item) => item.slug !== slug);
+  const others = (await getWorkForRequest()).filter((item) => item.slug !== slug);
 
   return (
     <CaseScreen

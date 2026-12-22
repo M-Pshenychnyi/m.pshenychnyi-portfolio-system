@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { PreviewBanner } from "@/components/sections/PreviewBanner";
 import { fontVariables } from "../fonts";
 import { LanguageProvider } from "../LanguageProvider";
 import { SiteFooter, SiteNav } from "../SiteChrome";
@@ -15,6 +17,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="uk" className={fontVariables.join(" ")}>
       <body className="bg-canvas font-body text-ink">
         <LanguageProvider>
+          <Suspense fallback={null}>
+            <PreviewBanner />
+          </Suspense>
           <div className="px-4 lg:px-8">
             <div className="mx-auto max-w-page">
               <SiteNav />

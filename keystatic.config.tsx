@@ -19,6 +19,8 @@ export default config({
       entryLayout: "content",
       format: { contentField: "content" },
       columns: ["order", "draft"],
+      // Кнопка превʼю в адмінці: вмикає режим превʼю й відкриває кейс (і чернетку) на сайті.
+      previewUrl: "/api/preview/start?to=/work/{slug}",
       schema: {
         title: fields.text({
           label: "Title",
