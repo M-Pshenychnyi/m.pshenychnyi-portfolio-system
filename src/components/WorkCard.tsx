@@ -30,12 +30,15 @@ export function WorkCard({ href, title, description, cover, coverAlt = "", role,
       className="group flex flex-col overflow-hidden rounded-card border border-line bg-surface text-ink transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
     >
       {cover ? (
-        <Image
-          src={cover}
-          alt={coverAlt}
-          sizes="(min-width: 1024px) 50vw, 100vw"
-          className="aspect-cover w-full object-cover"
-        />
+        // Рамка обкладинки: за нею сторінка сайту розкриває фото й рухає його за скролом.
+        <span data-reveal="photo" data-parallax="" className="block overflow-hidden">
+          <Image
+            src={cover}
+            alt={coverAlt}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="aspect-cover w-full object-cover"
+          />
+        </span>
       ) : (
         <span aria-hidden="true" className="aspect-cover w-full bg-accent" />
       )}

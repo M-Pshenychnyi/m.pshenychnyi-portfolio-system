@@ -168,38 +168,44 @@ export function ContactForm({ texts }: Props) {
             noValidate
             className="flex flex-col gap-6"
           >
-            <FormField
-              id={fieldId("name")}
-              name="name"
-              label={texts.labels.name}
-              autoComplete="name"
-              defaultValue={state.values.name}
-              error={Boolean(errors.name)}
-              errorText={errors.name ? errorText(errors.name) : ""}
-              errorPrefix={texts.errorPrefix}
-            />
-            <FormField
-              id={fieldId("email")}
-              name="email"
-              type="email"
-              label={texts.labels.email}
-              autoComplete="email"
-              defaultValue={state.values.email}
-              error={Boolean(errors.email)}
-              errorText={errors.email ? errorText(errors.email) : ""}
-              errorPrefix={texts.errorPrefix}
-            />
-            <FormField
-              multiline
-              id={fieldId("message")}
-              name="message"
-              label={texts.labels.message}
-              hint={texts.messageHint}
-              defaultValue={state.values.message}
-              error={Boolean(errors.message)}
-              errorText={errors.message ? errorText(errors.message) : ""}
-              errorPrefix={texts.errorPrefix}
-            />
+            <div data-reveal="item">
+              <FormField
+                id={fieldId("name")}
+                name="name"
+                label={texts.labels.name}
+                autoComplete="name"
+                defaultValue={state.values.name}
+                error={Boolean(errors.name)}
+                errorText={errors.name ? errorText(errors.name) : ""}
+                errorPrefix={texts.errorPrefix}
+              />
+            </div>
+            <div data-reveal="item">
+              <FormField
+                id={fieldId("email")}
+                name="email"
+                type="email"
+                label={texts.labels.email}
+                autoComplete="email"
+                defaultValue={state.values.email}
+                error={Boolean(errors.email)}
+                errorText={errors.email ? errorText(errors.email) : ""}
+                errorPrefix={texts.errorPrefix}
+              />
+            </div>
+            <div data-reveal="item">
+              <FormField
+                multiline
+                id={fieldId("message")}
+                name="message"
+                label={texts.labels.message}
+                hint={texts.messageHint}
+                defaultValue={state.values.message}
+                error={Boolean(errors.message)}
+                errorText={errors.message ? errorText(errors.message) : ""}
+                errorPrefix={texts.errorPrefix}
+              />
+            </div>
 
             {/* Пастка для ботів: людина її не бачить, не чує й не дістає клавішею Tab. */}
             <div aria-hidden="true" className="sr-only">
@@ -213,7 +219,7 @@ export function ContactForm({ texts }: Props) {
               />
             </div>
 
-            <div className="flex flex-col gap-3 md:items-start">
+            <div data-reveal="item" className="flex flex-col gap-3 md:items-start">
               <Button
                 type="submit"
                 disabled={pending}

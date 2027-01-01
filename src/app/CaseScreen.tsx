@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { Reveal } from "@/components/motion/Reveal";
 import { Intro } from "@/components/motion/Intro";
 import { CaseHeader } from "@/components/sections/CaseHeader";
 import { OtherWork } from "@/components/sections/OtherWork";
@@ -15,12 +16,12 @@ export function CaseScreen({ work, others, bodies }: Props) {
   const { text, language } = useLanguage();
 
   return (
-    <>
+    <Reveal key={work.slug}>
       <Intro key={work.slug}>
         <CaseHeader work={localizeWork(work, language)} />
       </Intro>
       {bodies[language]}
       <OtherWork title={text.otherWorkTitle} items={others.map((item) => localizeWork(item, language))} />
-    </>
+    </Reveal>
   );
 }

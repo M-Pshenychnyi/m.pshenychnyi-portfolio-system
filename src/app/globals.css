@@ -71,11 +71,12 @@
 }
 
 /*
-  Перший екран (components/motion/Intro.tsx): елементи сховані ще до запуску JavaScript, щоб екран не блимав.
+  Появи (components/motion/Intro.tsx і Reveal.tsx): елементи сховані ще до запуску JavaScript, щоб екран не блимав.
   Без JavaScript і з вимкненим рухом не ховаємо нічого. Якщо скрипт не запустився, через 3 с вміст з'являється сам.
 */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  [data-intro-root]:not([data-intro-ready]) [data-intro] {
+  [data-intro-root]:not([data-intro-ready]) [data-intro],
+  [data-reveal-root]:not([data-reveal-ready]) [data-reveal]:not([data-revealed]) {
     opacity: 0;
     animation: intro-fallback 0s 3s forwards;
   }

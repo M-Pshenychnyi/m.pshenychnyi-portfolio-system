@@ -31,8 +31,8 @@ export function Hero({ lead, writeMe, viewCases, portraitAlt }: Props) {
       </div>
       {/* relative: до цього блоку прив'язується рукописна нотатка (від lg) */}
       <div className="relative">
+        <div data-intro="photo" data-parallax="" className="overflow-hidden">
         <Image
-          data-intro="photo"
           src={portrait}
           alt={portraitAlt}
           sizes="(min-width: 1024px) 50vw, 100vw"
@@ -40,6 +40,7 @@ export function Hero({ lead, writeMe, viewCases, portraitAlt }: Props) {
           fetchPriority="high"
           className="aspect-portrait w-full object-cover"
         />
+        </div>
       </div>
     </section>
   );

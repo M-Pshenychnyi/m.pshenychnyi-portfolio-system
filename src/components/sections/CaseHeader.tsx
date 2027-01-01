@@ -27,8 +27,8 @@ export function CaseHeader({ work }: Props) {
         {work.summary && <p data-intro="text" className="font-body text-body">{work.summary}</p>}
       </div>
       {work.cover && (
+        <div data-intro="photo" data-parallax="" className="overflow-hidden">
         <Image
-          data-intro="photo"
           src={work.cover}
           alt={work.coverAlt}
           sizes="(min-width: 1280px) 1280px, 100vw"
@@ -36,6 +36,7 @@ export function CaseHeader({ work }: Props) {
           fetchPriority="high"
           className="h-auto w-full"
         />
+        </div>
       )}
     </header>
   );

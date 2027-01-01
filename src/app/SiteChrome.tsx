@@ -1,5 +1,6 @@
 "use client";
 
+import { Reveal } from "@/components/motion/Reveal";
 import { Footer } from "@/components/sections/Footer";
 import { Nav } from "@/components/sections/Nav";
 import { useLanguage } from "./LanguageProvider";
@@ -32,13 +33,15 @@ export function SiteFooter() {
   const { text } = useLanguage();
 
   return (
-    <Footer
-      pages={[
-        { label: text.about, href: "/about" },
-        { label: text.contact, href: "/contact" },
-      ]}
-      pagesLabel={text.footerPages}
-      socialLabel={text.footerLinks}
-    />
+    <Reveal>
+      <Footer
+        pages={[
+          { label: text.about, href: "/about" },
+          { label: text.contact, href: "/contact" },
+        ]}
+        pagesLabel={text.footerPages}
+        socialLabel={text.footerLinks}
+      />
+    </Reveal>
   );
 }

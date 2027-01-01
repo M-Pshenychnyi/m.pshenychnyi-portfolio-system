@@ -14,7 +14,7 @@ export function WorkList({ title, items, emptyText }: Props) {
       {items.length > 0 ? (
         <WorkGrid items={items} />
       ) : (
-        <p data-intro="text" className="font-body text-body text-ink-muted">{emptyText}</p>
+        <p data-reveal="item" className="font-body text-body text-ink-muted">{emptyText}</p>
       )}
     </section>
   );

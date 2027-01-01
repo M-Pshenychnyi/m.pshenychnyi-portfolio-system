@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { Words } from "@/components/motion/Words";
+
 type Props = { title: string; text: string; linkLabel: string };
 
 const linkStyle =
@@ -9,9 +11,11 @@ const linkStyle =
 export function About({ title, text, linkLabel }: Props) {
   return (
     <section id="about" className="py-section font-body text-body">
-      <h2 className="font-body text-heading">{title}</h2>
-      <p className="mt-8 md:max-w-3/4">{text}</p>
-      <p className="mt-4">
+      <h2 data-reveal="title" className="font-body text-heading">
+        <Words text={title} />
+      </h2>
+      <p data-reveal="item" className="mt-8 md:max-w-3/4">{text}</p>
+      <p data-reveal="item" className="mt-4">
         <Link href="/about" className={linkStyle}>
           {linkLabel}
         </Link>

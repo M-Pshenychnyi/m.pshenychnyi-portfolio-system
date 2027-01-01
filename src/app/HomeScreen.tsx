@@ -1,5 +1,6 @@
 "use client";
 
+import { Reveal } from "@/components/motion/Reveal";
 import { Intro } from "@/components/motion/Intro";
 import { About } from "@/components/sections/About";
 import { Cases } from "@/components/sections/Cases";
@@ -14,7 +15,7 @@ export function HomeScreen({ work }: { work: WorkSummary[] }) {
   const { text, language } = useLanguage();
 
   return (
-    <>
+    <Reveal>
       <Intro>
         <Hero lead={text.lead} writeMe={text.writeMe} viewCases={text.viewCases} portraitAlt={text.portrait} />
       </Intro>
@@ -28,6 +29,6 @@ export function HomeScreen({ work }: { work: WorkSummary[] }) {
         moreLink={text.homeContactMoreLink}
         moreAfter={text.homeContactMoreAfter}
       />
-    </>
+    </Reveal>
   );
 }

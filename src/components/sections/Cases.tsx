@@ -1,4 +1,5 @@
 import { Button } from "@/components/Button";
+import { Words } from "@/components/motion/Words";
 import type { WorkSummary } from "@/lib/work";
 import { WorkGrid } from "./WorkGrid";
 
@@ -8,18 +9,20 @@ type Props = { title: string; items: WorkSummary[]; allLabel: string; emptyText:
 export function Cases({ title, items, allLabel, emptyText }: Props) {
   return (
     <section id="cases" className="flex flex-col gap-8 py-section">
-      <h2 className="font-body text-heading">{title}</h2>
+      <h2 data-reveal="title" className="font-body text-heading">
+        <Words text={title} />
+      </h2>
       {items.length > 0 ? (
         <>
           <WorkGrid items={items} />
-          <div>
+          <div data-reveal="item">
             <Button href="/work" variant="secondary">
               {allLabel}
             </Button>
           </div>
         </>
       ) : (
-        <p className="font-body text-body text-ink-muted">{emptyText}</p>
+        <p data-reveal="item" className="font-body text-body text-ink-muted">{emptyText}</p>
       )}
     </section>
   );

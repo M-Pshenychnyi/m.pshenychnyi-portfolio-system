@@ -20,9 +20,10 @@ export function Footer({ pages, pagesLabel, socialLabel }: Props) {
   return (
     <footer
       id="footer"
-      className="flex flex-col gap-4 border-t border-line py-section font-body text-body md:flex-row md:items-center md:justify-between"
+      className="relative flex flex-col gap-4 py-section font-body text-body md:flex-row md:items-center md:justify-between"
     >
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-6">
+      <div data-reveal="line" className="absolute inset-x-0 top-0 border-t border-line" />
+      <div data-reveal="item" className="flex flex-col gap-4 md:flex-row md:items-center md:gap-6">
         <Logo />
         <p className="text-ink-muted">{year}</p>
       </div>
@@ -30,7 +31,7 @@ export function Footer({ pages, pagesLabel, socialLabel }: Props) {
         <nav aria-label={pagesLabel}>
           <ul className={list}>
             {pages.map((page) => (
-              <li key={page.href}>
+              <li key={page.href} data-reveal="item">
                 <Link href={page.href} className={linkStyle}>
                   {page.label}
                 </Link>
@@ -41,7 +42,7 @@ export function Footer({ pages, pagesLabel, socialLabel }: Props) {
         <nav aria-label={socialLabel}>
           <ul className={list}>
             {socialLinks.map((link) => (
-              <li key={link.href}>
+              <li key={link.href} data-reveal="item">
                 <a href={link.href} className={linkStyle}>
                   {link.label}
                 </a>

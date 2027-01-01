@@ -7,12 +7,11 @@ import { gsap, useGSAP } from "@/lib/gsap";
 // Порядок задає роль, а не місце в розмітці. Час у секундах; усе разом вкладається в 1,5 с.
 // amount: на стільки розтягується черга всіх елементів ролі, скільки б їх не було.
 const STEPS = [
-  { role: "label", at: 0, duration: 0.4, amount: 0.1 },
-  { role: "title", at: 0.1, duration: 0.45, amount: 0.25 },
-  { role: "text", at: 0.45, duration: 0.45, amount: 0.15 },
-  { role: "button", at: 0.65, duration: 0.4, amount: 0.15 },
-  { role: "card", at: 0.55, duration: 0.5, amount: 0.3 },
-  { role: "photo", at: 0.7, duration: 0.7, amount: 0 },
+  { role: "label", at: 0, duration: 0.5, amount: 0.1 },
+  { role: "title", at: 0.1, duration: 0.55, amount: 0.25 },
+  { role: "text", at: 0.4, duration: 0.55, amount: 0.15 },
+  { role: "button", at: 0.6, duration: 0.5, amount: 0.2 },
+  { role: "photo", at: 0.7, duration: 0.8, amount: 0 },
 ];
 
 export function Intro({ children }: { children: ReactNode }) {
@@ -35,7 +34,7 @@ export function Intro({ children }: { children: ReactNode }) {
           if (elements.length === 0) continue;
 
           // Заголовок з'являється по словах (компонент Words), решта цілими блоками.
-          const words = role === "title" ? gsap.utils.toArray<HTMLElement>("[data-intro-word]", root) : [];
+          const words = role === "title" ? gsap.utils.toArray<HTMLElement>('[data-intro="title"] [data-intro-word]', root) : [];
           const targets = words.length > 0 ? words : elements;
           if (words.length > 0) gsap.set(elements, { opacity: 1 });
 

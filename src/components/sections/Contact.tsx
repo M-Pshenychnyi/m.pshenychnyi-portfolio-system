@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Words } from "@/components/motion/Words";
 import { ContactForm, type ContactFormTexts } from "./ContactForm";
 
 type Props = {
@@ -16,10 +17,12 @@ const linkStyle =
 export function Contact({ title, form, moreBefore, moreLink, moreAfter }: Props) {
   return (
     <section id="contact" className="grid grid-cols-1 gap-8 py-section lg:grid-cols-2">
-      <h2 className="font-body text-heading">{title}</h2>
+      <h2 data-reveal="title" className="font-body text-heading">
+        <Words text={title} />
+      </h2>
       <div className="flex flex-col gap-6">
         <ContactForm texts={form} />
-        <p className="font-body text-body">
+        <p data-reveal="item" className="font-body text-body">
           {moreBefore}
           <Link href="/contact" className={linkStyle}>
             {moreLink}
