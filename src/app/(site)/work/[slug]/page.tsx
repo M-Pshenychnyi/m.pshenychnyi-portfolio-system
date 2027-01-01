@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { PageTransition } from "@/components/motion/PageTransition";
 import { CaseBody } from "@/components/sections/CaseBody";
 import { pageMetadata } from "@/lib/seo";
 import { getCaseForRequest, getPublishedWork, getWorkForRequest } from "@/lib/work";
@@ -36,14 +37,17 @@ export default async function WorkCasePage({ params }: PageProps<"/work/[slug]">
   const others = (await getWorkForRequest()).filter((item) => item.slug !== slug);
 
   return (
-    <CaseScreen
-      work={work}
-      others={others}
-      bodies={{
-        uk: <CaseBody content={work.content} images={work.images} />,
-        // Без англійського тексту показується український.
-        en: <CaseBody content={work.contentEn ?? work.content} images={work.images} />,
-      }}
-    />
+    // key: перехід з одного кейсу на інший теж перетікає.
+    <PageTransition key={slug}>
+      <CaseScreen
+        work={work}
+        others={others}
+        bodies={{
+          uk: <CaseBody content={work.content} images={work.images} />,
+          // Без англійського тексту показується український.
+          en: <CaseBody content={work.contentEn ?? work.content} images={work.images} />,
+        }}
+      />
+    </PageTransition>
   );
 }

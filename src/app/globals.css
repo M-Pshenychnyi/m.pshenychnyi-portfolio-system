@@ -87,3 +87,19 @@
     opacity: 1;
   }
 }
+
+/*
+  Перетікання між сторінками (components/motion/PageTransition.tsx). Тривалість браузерна, 250 мс.
+  Під час перетікання кліки доходять до сторінки. З вимкненим рухом сторінки змінюються одразу.
+*/
+::view-transition {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
