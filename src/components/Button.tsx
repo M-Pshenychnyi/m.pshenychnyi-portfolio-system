@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useId, type ComponentProps, type MouseEvent } from "react";
 
 const base =
-  "inline-flex items-center justify-center rounded-control border font-body outline-canvas transition duration-200 ease-out motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+  "inline-flex items-center justify-center rounded-control border font-body outline-canvas transition duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
 const sizes = {
   md: "px-6 py-3 text-body",

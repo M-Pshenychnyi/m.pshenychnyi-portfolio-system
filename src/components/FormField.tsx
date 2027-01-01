@@ -1,7 +1,7 @@
 import { useId, useLayoutEffect, useRef, type ComponentProps } from "react";
 
 const base =
-  "block w-full rounded-control border px-6 py-3 font-body text-body placeholder:text-ink-muted outline-canvas transition-colors duration-200 ease-out motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+  "block w-full rounded-control border px-6 py-3 font-body text-body placeholder:text-ink-muted outline-canvas transition-colors duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
 const states = {
   default: "border-ink-muted bg-surface text-ink hover:border-ink active:bg-canvas",

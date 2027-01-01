@@ -3,6 +3,7 @@
 import { useRef, type ReactNode } from "react";
 import { useLanguage } from "@/app/LanguageProvider";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { clearMotionStyles, MOTION } from "./motion";
 
 // Поява при скролі. Елементи позначені data-reveal: title (по словах), line, photo, card, item.
 // Кожен з'являється один раз: показаний отримує data-revealed і більше не ховається.
@@ -11,7 +12,9 @@ const DURATION = 0.7; // секунди, одна поява
 const STEP = 0.12; // пауза між сусідніми елементами
 const MAX_QUEUE = 0.6; // довше черга не розтягується
 
-function hidden(element: HTMLElement) {
+// З вимкненим рухом (reduced) усе лише проявляється: без зсуву, масштабу й розкриття.
+function hidden(element: HTMLElement, reduced: boolean) {
+  if (reduced) return { opacity: 0 };
   switch (element.dataset.reveal) {
     case "line":
       return { scaleX: 0, transformOrigin: "left center" };
@@ -42,15 +45,13 @@ export function Reveal({ children }: { children: ReactNode }) {
       const root = ref.current!;
       const media = gsap.matchMedia();
 
-      // Коли сторінку залишають, відкат GSAP може повернути показаним елементам прозорість.
-      // Прибираємо ці залишки: показане лишається видимим, решта ховається заново нижче.
-      for (const element of root.querySelectorAll<HTMLElement>("[data-reveal], [data-reveal] [data-intro-word]")) {
-        for (const property of ["opacity", "transform", "transform-origin", "translate", "rotate", "scale", "clip-path"]) {
-          element.style.removeProperty(property);
-        }
-      }
+      media.add(MOTION, (context) => {
+        const reduced = Boolean(context.conditions?.reduced);
+        const visible = reduced ? { opacity: 1 } : shown;
+        // Коли сторінку залишають чи змінюють налаштування руху, відкат GSAP може повернути показаним
+        // елементам прозорість. Прибираємо залишки: показане лишається видимим, решта ховається заново нижче.
+        clearMotionStyles(root, "[data-reveal], [data-reveal] [data-intro-word]");
 
-      media.add("(prefers-reduced-motion: no-preference)", (context) => {
         const elements = gsap.utils.toArray<HTMLElement>("[data-reveal]:not([data-revealed])", root);
         const waiting = elements.filter((element) => {
           // Уже видно (спрацював запобіжник у globals.css): повторно не ховаємо.
@@ -61,9 +62,9 @@ export function Reveal({ children }: { children: ReactNode }) {
           const words = wordsOf(element);
           if (words.length > 0) {
             gsap.set(element, { opacity: 1 });
-            gsap.set(words, { opacity: 0, y: 32 });
+            gsap.set(words, reduced ? { opacity: 0 } : { opacity: 0, y: 32 });
           } else {
-            gsap.set(element, { opacity: 1, ...hidden(element) });
+            gsap.set(element, { opacity: 1, ...hidden(element, reduced) });
           }
           return true;
         });
@@ -85,7 +86,7 @@ export function Reveal({ children }: { children: ReactNode }) {
               continue;
             }
             gsap.to(cover ? [...targets, cover] : targets, {
-              ...shown,
+              ...visible,
               duration: DURATION,
               delay,
               ease: "power3.out",
@@ -106,6 +107,8 @@ export function Reveal({ children }: { children: ReactNode }) {
               onEnter: (batch) => context.add(() => reveal(batch)),
             });
 
+            // Рух фото за скролом лише з увімкненим рухом.
+            if (reduced) return;
             for (const frameElement of gsap.utils.toArray<HTMLElement>("[data-parallax]", root)) {
               const image = frameElement.querySelector("img");
               if (!image) continue;
