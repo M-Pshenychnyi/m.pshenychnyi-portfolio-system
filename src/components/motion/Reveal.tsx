@@ -25,6 +25,10 @@ function hidden(element: HTMLElement) {
 const shown = { opacity: 1, y: 0, scaleX: 1, clipPath: "inset(0% 0% 0% 0%)" };
 const CLEAR = "opacity,transform,transformOrigin,clipPath";
 
+// Обкладинка всередині картки не стоїть у черзі окремо: вона розкривається разом зі своєю карткою.
+const isCardCover = (element: Element) =>
+  element.matches('[data-reveal="photo"]') && element.closest('[data-reveal="card"]') !== null;
+
 const wordsOf = (element: HTMLElement) =>
   element.dataset.reveal === "title" ? gsap.utils.toArray<HTMLElement>("[data-intro-word]", element) : [];
 
@@ -68,15 +72,19 @@ export function Reveal({ children }: { children: ReactNode }) {
           let delay = 0;
           const step = Math.min(STEP, MAX_QUEUE / batch.length);
           for (const element of batch as HTMLElement[]) {
+            const cover = element.matches('[data-reveal="card"]')
+              ? element.querySelector<HTMLElement>('[data-reveal="photo"]:not([data-revealed])')
+              : null;
+            cover?.setAttribute("data-revealed", "");
             element.setAttribute("data-revealed", "");
             const words = wordsOf(element);
             const targets = words.length > 0 ? words : [element];
             // Те, що вже лишилося вище екрана (перехід за якорем), показуємо одразу.
             if (element.getBoundingClientRect().bottom < 0) {
-              gsap.set(targets, { clearProps: CLEAR });
+              gsap.set(cover ? [...targets, cover] : targets, { clearProps: CLEAR });
               continue;
             }
-            gsap.to(targets, {
+            gsap.to(cover ? [...targets, cover] : targets, {
               ...shown,
               duration: DURATION,
               delay,
@@ -84,14 +92,15 @@ export function Reveal({ children }: { children: ReactNode }) {
               stagger: { amount: words.length > 1 ? 0.25 : 0 },
               clearProps: CLEAR,
             });
-            delay += step;
+            // data-reveal-step: довша пауза після елемента (картки кейсів виходять помітно по одній).
+            delay += Number(element.dataset.revealStep) || step;
           }
         };
 
         // Кадром пізніше: після переходу між сторінками прокрутка вже повернулася на місце.
         const frame = requestAnimationFrame(() => {
           context.add(() => {
-            ScrollTrigger.batch(waiting, {
+            ScrollTrigger.batch(waiting.filter((element) => !isCardCover(element)), {
               start: "top bottom-=80",
               once: true,
               onEnter: (batch) => context.add(() => reveal(batch)),
