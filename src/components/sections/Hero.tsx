@@ -21,12 +21,17 @@ export function Hero({ lead, writeMe, viewCases, portraitAlt }: Props) {
         {/* Дві рівні колонки: розмір кнопок не залежить від довжини тексту (мови).
             На lg (1024–1279) колонка тексту вузька, текст кнопок не вміщається: кнопки одна під одною. */}
         <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 xl:gap-8">
-          <Button data-intro="button" href="/contact" className="w-full">
-            {writeMe}
-          </Button>
-          <Button data-intro="button" href="#cases" variant="secondary" className="w-full">
-            {viewCases}
-          </Button>
+          {/* Поява рухає обгортку: у самої кнопки власні CSS-переходи. */}
+          <div data-intro="button" className="grid">
+            <Button href="/contact" className="w-full">
+              {writeMe}
+            </Button>
+          </div>
+          <div data-intro="button" className="grid">
+            <Button href="#cases" variant="secondary" className="w-full">
+              {viewCases}
+            </Button>
+          </div>
         </div>
       </div>
       {/* relative: до цього блоку прив'язується рукописна нотатка (від lg) */}

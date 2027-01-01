@@ -58,6 +58,7 @@
 - Лише для `Logo`: `w-logo-compact` (`--container-logo-compact`), `w-logo` (`--container-logo`, від `xl`).
 - Точки адаптації в коді: `sm` (сітка карток в історії), `lg` (меню в рядок, дві колонки), `xl` (шапка в один рядок).
 - Фокус: `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink`.
+- Переходи станів: лише Tailwind, `duration-200 ease-out` і `motion-reduce:transition-none`; зсув і масштаб під `motion-safe:`. `outline-canvas` у спокої дає плавну появу контуру фокусу.
 
 ## Компоненти
 
@@ -67,19 +68,19 @@
 
 - Дія або перехід (з `href` стає посиланням). Пропси: `variant`, `size`, `disabled`, `disabledHint`, `href`.
 - Варіанти: `primary`, `secondary`; розміри: `md`, `lg`.
-- Стани: default, hover, focus, disabled (`aria-disabled`, пунктирна межа, пояснення під кнопкою, лишається у фокусі).
+- Стани: default, hover, focus, натискання, disabled (`aria-disabled`, пунктирна межа, пояснення під кнопкою, лишається у фокусі).
 
 ### FormField
 
 - Поле з підписом зверху: однорядкове (`input`) або багаторядкове (`multiline`, `textarea`, для повідомлення). Пропси: `label`, `defaultValue`, `error`, `errorText`, `errorPrefix`, `hint` (підказка під полем; поки є помилка, на її місці текст помилки), `disabled`, `multiline`, `rows`, `id`, `autoComplete`, інші атрибути `input` / `textarea`.
 - `id` стоїть на самому полі (для посилань `#id` зі зведення помилок); текст помилки має id `<id>-error` і прихований префікс `errorPrefix` («Помилка:», для EN `Error:`).
-- Стани: default, hover, focus, заповнене, помилка (`aria-invalid`, іконка й текст), disabled (атрибут `disabled`, помилка не показується).
+- Стани: default, hover, focus, натискання, заповнене, помилка (`aria-invalid`, іконка й текст), disabled (атрибут `disabled`, помилка не показується).
 - Не для списків і прапорців.
 
 ### WorkCard
 
 - Картка роботи, клікабельна вся. Пропси: `href`, `title`, `description`, `cover` (імпорт із `src/assets` або `{ src, width, height }` зі справжніми розмірами), `coverAlt`, `role`, `year`, `tags`.
-- Стани: default, hover (межа `ink`, назва підкреслена), focus.
+- Стани: default, hover (межа `ink`, назва підкреслена, підйом), focus, натискання.
 - Усередину не клади кнопки чи посилання; ширину задає сітка сторінки.
 
 ### Navigation
@@ -123,6 +124,7 @@
 - Підключення: `src/lib/gsap.ts`, там реєструються плагіни. `gsap`, `ScrollTrigger` і `useGSAP` імпортуй лише з `@/lib/gsap`; новий плагін спершу додай туди.
 - Код анімацій: клієнтські компоненти-обгортки в `src/components/motion/`. Це не компоненти системи, історій у Storybook не потребують.
 - Секції й сторінки лишаються серверними: вони лише загортають вміст в обгортку, `"use client"` заради анімації в них не додавай.
+- Стани наведення, фокусу й натискання роби класами Tailwind, не GSAP. `data-intro` і `data-reveal` не став на елементи з власним CSS-переходом (кнопки): загорни їх у блок.
 - Анімація запускається в `useGSAP` зі `scope` (ref обгортки), тоді прибирання автоматичне.
 - Анімації створюй усередині `gsap.matchMedia()` з умовою `(prefers-reduced-motion: no-preference)`: хто вимкнув рух у системі, бачить вміст одразу.
 - Вміст видимий без JavaScript: не ховай його класами чи CSS заради появи, початковий стан задавай у GSAP (`gsap.from`). Виняток — появи `Intro` і `Reveal` (нижче).

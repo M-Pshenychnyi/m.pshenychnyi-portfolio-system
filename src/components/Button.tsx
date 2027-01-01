@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useId, type ComponentProps, type MouseEvent } from "react";
 
 const base =
-  "inline-flex items-center justify-center rounded-control border font-body transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+  "inline-flex items-center justify-center rounded-control border font-body outline-canvas transition duration-200 ease-out motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
 const sizes = {
   md: "px-6 py-3 text-body",
@@ -14,9 +14,9 @@ const sizes = {
 
 const variants = {
   primary:
-    "cursor-pointer border-ink bg-accent text-ink hover:bg-ink hover:text-canvas",
+    "cursor-pointer border-ink bg-accent text-ink hover:bg-ink hover:text-canvas active:border-ink-muted active:bg-ink-muted active:text-canvas motion-safe:active:scale-97",
   secondary:
-    "cursor-pointer border-ink-muted text-ink hover:border-ink hover:bg-accent",
+    "cursor-pointer border-ink-muted text-ink hover:border-ink hover:bg-accent active:bg-surface motion-safe:active:scale-97",
 };
 
 const disabledStyle =

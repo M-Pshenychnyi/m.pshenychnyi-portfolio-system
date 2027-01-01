@@ -27,7 +27,7 @@ export function WorkCard({ href, title, description, cover, coverAlt = "", role,
   return (
     <Link
       href={href}
-      className="group flex flex-col overflow-hidden rounded-card border border-line bg-surface text-ink transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+      className="group flex flex-col overflow-hidden rounded-card border border-line bg-surface text-ink outline-canvas transition duration-200 ease-out hover:border-ink active:bg-canvas motion-safe:hover:-translate-y-1 motion-safe:active:translate-y-0 motion-safe:active:scale-98 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
     >
       {cover ? (
         // Рамка обкладинки: за нею сторінка сайту розкриває фото й рухає його за скролом.
@@ -43,7 +43,7 @@ export function WorkCard({ href, title, description, cover, coverAlt = "", role,
         <span aria-hidden="true" className="aspect-cover w-full bg-accent" />
       )}
       <span className="flex flex-col gap-2 p-6">
-        <span className="font-body text-body group-hover:underline">
+        <span className="font-body text-body underline decoration-transparent transition-colors duration-200 ease-out group-hover:decoration-ink group-focus-visible:decoration-ink">
           {title}
         </span>
         {meta && <span className="font-body text-caption text-ink-muted">{meta}</span>}

@@ -7,9 +7,11 @@ export function AboutCta({ text, writeMe }: Props) {
   return (
     <section id="about-cta" className="flex flex-col items-start gap-8 pb-section">
       <p data-reveal="item" className="font-body text-body md:max-w-3/4">{text}</p>
-      <Button data-reveal="item" href="/contact" className="w-full md:w-auto">
-        {writeMe}
-      </Button>
+      <div data-reveal="item" className="flex w-full md:w-auto">
+        <Button href="/contact" className="w-full md:w-auto">
+          {writeMe}
+        </Button>
+      </div>
     </section>
   );
 }

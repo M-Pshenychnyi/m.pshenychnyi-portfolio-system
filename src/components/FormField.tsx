@@ -1,11 +1,11 @@
 import { useId, useLayoutEffect, useRef, type ComponentProps } from "react";
 
 const base =
-  "block w-full rounded-control border px-6 py-3 font-body text-body placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+  "block w-full rounded-control border px-6 py-3 font-body text-body placeholder:text-ink-muted outline-canvas transition-colors duration-200 ease-out motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
 const states = {
-  default: "border-ink-muted bg-surface text-ink hover:border-ink",
-  error: "border-danger bg-surface text-ink hover:bg-canvas",
+  default: "border-ink-muted bg-surface text-ink hover:border-ink active:bg-canvas",
+  error: "border-danger bg-surface text-ink hover:bg-canvas active:bg-canvas",
   disabled: "cursor-not-allowed border-dashed border-ink-muted bg-canvas text-ink-muted",
 };
 
