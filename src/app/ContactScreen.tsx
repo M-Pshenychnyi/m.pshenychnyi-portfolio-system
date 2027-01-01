@@ -1,5 +1,6 @@
 "use client";
 
+import { Intro } from "@/components/motion/Intro";
 import { ContactChannels } from "@/components/sections/ContactChannels";
 import { ContactFormSection } from "@/components/sections/ContactFormSection";
 import { ContactIntro } from "@/components/sections/ContactIntro";
@@ -9,7 +10,7 @@ export function ContactScreen() {
   const { text } = useLanguage();
 
   return (
-    <>
+    <Intro>
       <ContactIntro title={text.contact} lead={text.contactLead} />
       <ContactChannels
         email={text.contactForm.failureEmail}
@@ -18,6 +19,6 @@ export function ContactScreen() {
         copyFailedText={text.emailCopyFailed}
       />
       <ContactFormSection title={text.contactFormTitle} form={text.contactForm} />
-    </>
+    </Intro>
   );
 }

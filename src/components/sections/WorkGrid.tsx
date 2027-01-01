@@ -8,7 +8,7 @@ export function WorkGrid({ items }: Props) {
   return (
     <ul className="grid gap-8 lg:grid-cols-2">
       {items.map((item) => (
-        <li key={item.slug} className="grid">
+        <li key={item.slug} data-intro="card" className="grid">
           <WorkCard
             href={item.href}
             title={item.title}

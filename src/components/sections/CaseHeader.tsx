@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Words } from "@/components/motion/Words";
 import type { WorkSummary } from "@/lib/work";
 
 type Props = { work: WorkSummary };
@@ -10,10 +11,12 @@ export function CaseHeader({ work }: Props) {
   return (
     <header id="case-header" className="flex flex-col gap-8 pb-section lg:pt-section">
       <div className="flex flex-col gap-4 md:max-w-3/4">
-        <h1 className="font-body text-heading">{work.title}</h1>
-        {meta && <p className="font-body text-body text-ink-muted">{meta}</p>}
+        <h1 data-intro="title" className="font-body text-heading">
+          <Words text={work.title} />
+        </h1>
+        {meta && <p data-intro="label" className="font-body text-body text-ink-muted">{meta}</p>}
         {work.tags.length > 0 && (
-          <ul className="flex flex-wrap gap-2">
+          <ul data-intro="label" className="flex flex-wrap gap-2">
             {work.tags.map((tag) => (
               <li key={tag} className="rounded-control border border-line px-3 font-body text-caption text-ink-muted">
                 {tag}
@@ -21,10 +24,11 @@ export function CaseHeader({ work }: Props) {
             ))}
           </ul>
         )}
-        {work.summary && <p className="font-body text-body">{work.summary}</p>}
+        {work.summary && <p data-intro="text" className="font-body text-body">{work.summary}</p>}
       </div>
       {work.cover && (
         <Image
+          data-intro="photo"
           src={work.cover}
           alt={work.coverAlt}
           sizes="(min-width: 1280px) 1280px, 100vw"

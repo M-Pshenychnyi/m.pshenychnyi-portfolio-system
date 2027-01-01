@@ -25,7 +25,7 @@ export function ContactChannels({ email, copyLabel, copiedText, copyFailedText }
   }
 
   return (
-    <section id="contact-channels" className="flex flex-col gap-3 pb-section font-body text-body">
+    <section id="contact-channels" data-intro="button" className="flex flex-col gap-3 pb-section font-body text-body">
       <ul className="flex flex-col items-start gap-4 lg:grid lg:grid-cols-2 lg:items-center">
         {/* wrap-anywhere: довга адреса пошти переноситься, а не виходить за екран на 375. */}
         <li className="max-w-full wrap-anywhere lg:col-start-1 lg:row-start-1">

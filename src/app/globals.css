@@ -69,3 +69,20 @@
   /* Фіксована ширина пункту меню від lg: усі пункти однакові й не змінюються разом з мовою. Лише для Navigation.*/
   --container-nav-item: 144px;
 }
+
+/*
+  Перший екран (components/motion/Intro.tsx): елементи сховані ще до запуску JavaScript, щоб екран не блимав.
+  Без JavaScript і з вимкненим рухом не ховаємо нічого. Якщо скрипт не запустився, через 3 с вміст з'являється сам.
+*/
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-intro-root]:not([data-intro-ready]) [data-intro] {
+    opacity: 0;
+    animation: intro-fallback 0s 3s forwards;
+  }
+}
+
+@keyframes intro-fallback {
+  to {
+    opacity: 1;
+  }
+}
