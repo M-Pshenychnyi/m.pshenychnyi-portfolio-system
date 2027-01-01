@@ -7,6 +7,7 @@
 - Сайт-портфоліо M. Pshenychnyi (UI/UX Designer), мови UA / EN.
 - Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4.
 - Storybook 10 (`@storybook/nextjs-vite`, аддони `docs` і `a11y`).
+- Анімації: GSAP (`gsap`, `@gsap/react`, плагін `ScrollTrigger`), правила в розділі «Анімації».
 - Код: `src/app` (сторінки сайту в `src/app/(site)`, адмінка в `src/app/(keystatic)`, стилі), `src/components`, `src/assets` (картинки), `src/foundations` (сторінка токенів).
 - Команди: `npm run dev`, `npm run lint`, `npm run storybook`, `npm run build` (спершу Storybook, потім сайт).
 
@@ -114,6 +115,19 @@
 - Картинки лежать у `src/assets` та імпортуються: `import cover from "@/assets/work-cover-example.png"`.
 - Після зміни компонента в тому ж кроці онови його історію (`argTypes`, `args`) і документацію в Storybook.
 - Після зміни `@theme` онови `src/foundations/Tokens.mdx`.
+
+## Анімації
+
+Для анімацій використовуємо GSAP, інших бібліотек анімацій не додаємо.
+
+- Підключення: `src/lib/gsap.ts`, там реєструються плагіни. `gsap`, `ScrollTrigger` і `useGSAP` імпортуй лише з `@/lib/gsap`; новий плагін спершу додай туди.
+- Код анімацій: клієнтські компоненти-обгортки в `src/components/motion/` (теку створи з першою анімацією). Це не компоненти системи, історій у Storybook не потребують.
+- Секції й сторінки лишаються серверними: вони лише загортають вміст в обгортку, `"use client"` заради анімації в них не додавай.
+- Анімація запускається в `useGSAP` зі `scope` (ref обгортки), тоді прибирання автоматичне.
+- Анімації створюй усередині `gsap.matchMedia()` з умовою `(prefers-reduced-motion: no-preference)`: хто вимкнув рух у системі, бачить вміст одразу.
+- Вміст видимий без JavaScript: не ховай його класами чи CSS заради появи, початковий стан задавай у GSAP (`gsap.from`).
+- Анімуй лише зсув, масштаб і прозорість (`x`, `y`, `scale`, `autoAlpha`), не розміри й відступи.
+- Довідка: скіли `gsap-*` у `.claude/skills/`.
 
 ## Форма заявки
 
